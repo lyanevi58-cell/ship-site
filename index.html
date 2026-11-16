@@ -53,9 +53,9 @@ h1,h2,h3,p,ol,ul{margin:0}
 .mini .ic{width:16px;height:16px;color:var(--sand)}
 .cabin-chip{display:none;padding:6px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.28);font:600 .8rem var(--f-mono);white-space:nowrap}
 
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:var(--bar);border-top:1px solid rgba(255,255,255,.14);
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;background:var(--bar);border-top:1px solid rgba(255,255,255,.14);
   padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
-.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;padding:6px 2px;border:0;border-radius:12px;background:none;color:var(--bar-mut);font:600 .7rem/1.1 var(--f-body);transition:background .2s,color .2s}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;padding:6px 1px;border:0;border-radius:12px;background:none;color:var(--bar-mut);font:600 .66rem/1.1 var(--f-body);transition:background .2s,color .2s}
 .tab .ic{width:24px;height:24px}
 .tab[aria-current="page"]{color:#fff;background:rgba(255,255,255,.12)}
 .tab[aria-current="page"] .ic{color:var(--sand)}
@@ -281,7 +281,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 .or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.8rem}
 .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
 .auth-note{font-size:.8rem;color:var(--muted)}
-.role-seg{background:var(--surface);border:1px solid var(--line);margin-bottom:4px;display:grid;grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;box-sizing:border-box;align-self:stretch}
+.role-seg{background:var(--surface);border:1px solid var(--line);margin-bottom:4px;display:grid;grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;box-sizing:border-box;align-self:stretch}
 .role-seg .seg-b{padding:6px 2px;min-width:0;text-align:center;font-size:.82rem;line-height:1.15;overflow-wrap:anywhere;display:flex;align-items:center;justify-content:center}
 @media (min-width:420px){.role-seg .seg-b{font-size:.92rem;padding:6px 6px}}
 
@@ -309,7 +309,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
   main{padding-block:28px 56px}
   .hero{grid-template-columns:1fr auto;align-items:end;padding:30px 32px 62px}
   .hero-r{order:-1}
-  .navs{grid-template-columns:repeat(4,1fr)}
+  .navs{grid-template-columns:repeat(5,1fr)}
   .rgrid{grid-template-columns:repeat(4,1fr)}
   .bgrid{grid-template-columns:1fr 1fr}
   .cgrid{grid-template-columns:1fr 1fr}
@@ -319,7 +319,17 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
   .cartcol{position:sticky;top:84px;display:flex;flex-direction:column;gap:18px}
   .cartbar{display:none}
 }
-@media (max-width:899px){.cartcol{display:flex;flex-direction:column;gap:18px}}
+@media (max-width:899px){.cartcol{display:flex;flex-direction:column;gap:18px}.navs .nav-card:last-child:nth-child(odd){grid-column:1/-1}}
+.cl-state{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:16px 18px;border-radius:16px;background:var(--surface-2);border:1.5px solid var(--line)}
+.cl-state.ok{background:var(--ok-bg);border-color:var(--ok)}
+.cl-state.off{background:var(--surface);border-style:dashed}
+.cl-state>div{flex:1;min-width:200px;display:flex;flex-direction:column;gap:4px}
+.cl-state b{font:700 1.1rem var(--f-disp)}
+.cl-state .ic.big{width:28px;height:28px;color:var(--teal-ink)}
+.cl-state.ok .ic.big{color:var(--ok)}
+.slot.win small{color:var(--teal-ink)}
+.cl-sum{display:flex;gap:8px;flex-wrap:wrap}
+@media (min-width:900px) and (max-width:1199px){.l-s{display:inline}.l-l{display:none}.tab{padding:8px 10px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -410,6 +420,7 @@ const ICON = {
   wave: '<path d="M2 9c3-3 5-3 8 0s5 3 8 0 3-2 4-1M2 15c3-3 5-3 8 0s5 3 8 0 3-2 4-1"/>',
   star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
   flame: '<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-9z"/>',
+  broom: '<path d="M15 3l-3.5 7"/><path d="M7 11h9l2 9H5z"/><path d="M9 14l-.5 3M12 14v3M15 14l.5 3"/>',
   trash: '<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>'
 };
 const icon = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICON[n] || ''}</svg>`;
@@ -602,7 +613,7 @@ const saveTables = (rid, arr) => {
 
 const freshUI = () => ({
   book: { restId: 'horizon', date: dkey(new Date()), time: null, guests: 2, table: null },
-  evCat: 'pool', evDay: 0, age: 30,
+  evCat: 'pool', evDay: 0, age: 30, clDay: 0, clSel: {},
   foodCat: 'breakfast', deliver: 'asap', foodRest: 'horizon',
   pick: {}, armed: null
 });
@@ -873,6 +884,96 @@ function viewEvents() {
   </div>`;
 }
 
+/* ==== Клининг ==== */
+// db_cleaning — общая база: { id, cabin, guestName, dayKey, mode: 'skip' | 'custom', time, done }
+// Нет записи на день = «авто»: уборка в окне, когда гости на берегу (по умолчанию 12:00–15:00)
+const CLEAN_KEY = 'db_cleaning', CLEAN_WIN_KEY = 'db_clean_window';
+const CLEAN_DAYS = 3, CLEAN_DUR = 60 * 60000;
+const CLEAN_SLOTS = ['09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00'];
+const getCleanWin = () => { const w = jget(CLEAN_WIN_KEY, null); return isObj(w) && /^\d\d:\d\d$/.test(w.from) && /^\d\d:\d\d$/.test(w.to) && toMin(w.to) > toMin(w.from) ? w : { from: '12:00', to: '15:00' }; };
+const saveCleanWin = w => lsSet(CLEAN_WIN_KEY, JSON.stringify(w));
+const getClean = () => { const a = jget(CLEAN_KEY, []); return Array.isArray(a) ? a : []; };
+const saveClean = a => lsSet(CLEAN_KEY, JSON.stringify(a));
+const cleanDayName = d => d === 0 ? 'Сегодня' : d === 1 ? 'Завтра' : 'Послезавтра';
+function cleanPlan(cabin, dayKey) {
+  const r = getClean().find(x => x.cabin === cabin && x.dayKey === dayKey) || null, w = getCleanWin();
+  const mode = r ? r.mode : 'auto', done = !!(r && r.done);
+  let startTs = null, endTs, label, short;
+  if (mode === 'custom') { startTs = atTime(dayKey, r.time); endTs = startTs + CLEAN_DUR; label = `в ${r.time}`; short = `в ${r.time}`; }
+  else if (mode === 'skip') { endTs = atTime(dayKey, w.to); label = 'Уборка не нужна'; short = 'отказ'; }
+  else { startTs = atTime(dayKey, w.from); endTs = atTime(dayKey, w.to); label = `${w.from}–${w.to}`; short = label; }
+  const lockTs = mode === 'skip' ? endTs : startTs;
+  return { mode, done, startTs, endTs, label, short, time: r ? r.time : null, rec: r, locked: done || lockTs <= Date.now() };
+}
+function setClean(cabin, guestName, dayKey, mode, time) {
+  const all = getClean().filter(x => !(x.cabin === cabin && x.dayKey === dayKey));
+  if (mode !== 'auto') all.push({ id: cabin + '|' + dayKey, cabin, guestName, dayKey, mode, time: time || null, done: false });
+  saveClean(all);
+}
+function nextCleaning() {
+  for (let d = 0; d < CLEAN_DAYS; d++) {
+    const dayKey = dkey(addDays(new Date(), d)), p = cleanPlan(CABIN.number, dayKey);
+    if (p.mode !== 'skip' && !p.done && p.endTs > Date.now()) return { d, dayKey, p };
+  }
+  return null;
+}
+const cleanPill = p => p.done ? '<span class="pill on">Убрано</span>' : p.mode === 'skip' ? '<span class="pill warn">Отказ</span>' : p.mode === 'custom' ? '<span class="pill heat">Своё время</span>' : '<span class="pill">По умолчанию</span>';
+function cleanStateHTML(p, w) {
+  const now = Date.now();
+  if (p.done) return `<div class="cl-state ok" role="status">${icon('check', 'big')}<div><b>Каюта убрана</b><span class="muted">Уборка на этот день выполнена.</span></div></div>`;
+  if (p.mode === 'skip') return `<div class="cl-state off" role="status">${icon('broom', 'big')}<div><b>Уборка не нужна</b><span class="muted">Горничная не зайдёт в каюту.</span></div></div>`;
+  const over = p.endTs <= now, going = !over && p.startTs <= now;
+  const head = p.mode === 'custom' ? `Уборка ${p.label}` : `Уборка по умолчанию, ${p.label}`;
+  const sub = p.mode === 'custom' ? 'Время выбрано вами.' : '';
+  return `<div class="cl-state" role="status">${icon('broom', 'big')}<div><b>${head}</b>${sub ? `<span class="muted">${sub}</span>` : ''}</div>${over ? '<span class="pill">Время прошло</span>' : Timers.badge(p.startTs, now, { label: 'до уборки', zero: 'Идёт' })}</div>`;
+}
+function viewCleaning() {
+  const w = getCleanWin();
+  if (ui.clDay >= CLEAN_DAYS) ui.clDay = 0;
+  const dayKey = dkey(addDays(new Date(), ui.clDay)), p = cleanPlan(CABIN.number, dayKey);
+  const sel = ui.clSel[dayKey] || p.mode, lock = p.locked;
+  const modes = [['auto', `По умолчанию (${w.from}–${w.to})`], ['custom', 'Выбрать своё время'], ['skip', 'Уборка не нужна']];
+  const rows = Array.from({ length: CLEAN_DAYS }, (_, d) => { const k = dkey(addDays(new Date(), d)), q = cleanPlan(CABIN.number, k);
+    return `<div class="row"><div class="lead-w">${icon('cal', 'lead')}<div><div class="rt">${cleanDayName(d)}, ${fmtDay(atTime(k, '12:00'))}</div><div class="rs">${q.mode === 'skip' ? 'Без уборки' : q.mode === 'custom' ? `Уборка ${q.label}` : `Уборка ${q.label}`}</div></div></div>${cleanPill(q)}</div>`; }).join('');
+  return `<div class="stack">
+  <div class="vh"><span class="eyebrow">Каюта ${esc(CABIN.number)}</span><h1 tabindex="-1">Уборка каюты</h1><p>Уборка по умолчанию: <b>${w.from}–${w.to}</b>. Время можно изменить или отказаться от уборки.</p></div>
+  <div class="chips scroll" role="group" aria-label="День">${Array.from({ length: CLEAN_DAYS }, (_, d) => `<button type="button" class="chip" data-act="cl-day" data-day="${d}" aria-pressed="${ui.clDay === d}">${cleanDayName(d)}, ${fmtDay(addDays(new Date(), d).getTime())}</button>`).join('')}</div>
+  <section class="card" aria-labelledby="h-cl"><h2 id="h-cl">${cleanDayName(ui.clDay)}, ${fmtDay(atTime(dayKey, '12:00'))}</h2>
+    ${cleanStateHTML(p, w)}
+    ${lock && !p.done ? `<p class="muted" style="font-size:.9rem">${p.mode === 'skip' ? 'Время уборки уже прошло, изменить выбор нельзя.' : 'Уборка уже началась или время прошло, изменить выбор нельзя.'}</p>` : ''}
+    <div class="chips" role="group" aria-label="Когда убирать">${modes.map(([m, l]) => `<button type="button" class="chip" data-act="cl-mode" data-mode="${m}" aria-pressed="${sel === m}" ${lock ? 'disabled' : ''}>${l}</button>`).join('')}</div>
+    ${sel === 'custom' ? `<div class="slots" role="group" aria-label="Время уборки">${CLEAN_SLOTS.map(t => {
+      const mine = p.mode === 'custom' && p.time === t, past = atTime(dayKey, t) <= Date.now(), inWin = toMin(t) >= toMin(w.from) && toMin(t) < toMin(w.to);
+      return `<button type="button" class="slot ${mine ? 'mine' : ''} ${inWin ? 'win' : ''}" data-act="cl-slot" data-day="${dayKey}" data-time="${t}" ${mine || past || lock ? 'disabled' : ''} aria-label="${t}, ${mine ? 'выбрано вами' : past ? 'время прошло' : 'выбрать'}"><b>${t}</b><small>${mine ? 'выбрано' : past ? 'прошло' : 'свободно'}</small></button>`; }).join('')}</div>
+      <p class="muted" style="font-size:.85rem">Уборка занимает около часа.</p>` : ''}
+  </section>
+  <section class="card" aria-labelledby="h-cl2"><div class="card-h"><h2 id="h-cl2">Ближайшие дни</h2></div><div class="rows">${rows}</div></section>
+  </div>`;
+}
+function viewCleanAdmin() {
+  const w = getCleanWin(), d = staffUI.clDay || 0, dayKey = dkey(addDays(new Date(), d));
+  const man = getManifest(), names = {};
+  Object.keys(man).forEach(e => { names[man[e]] = e; });
+  readUsers().forEach(u => { names[u.cabin] = u.name; });
+  const cabins = new Set([...Object.values(man), ...readUsers().map(u => u.cabin), ...getClean().filter(x => x.dayKey === dayKey).map(x => x.cabin)]);
+  const list = Array.from(cabins).map(c => ({ cabin: c, name: names[c] || '', p: cleanPlan(c, dayKey) }))
+    .sort((a, b) => (a.p.mode === 'skip') - (b.p.mode === 'skip') || (a.p.startTs || 0) - (b.p.startTs || 0) || String(a.cabin).localeCompare(String(b.cabin), 'ru', { numeric: true }));
+  const nDone = list.filter(x => x.p.done).length, nSkip = list.filter(x => x.p.mode === 'skip' && !x.p.done).length, nTodo = list.length - nDone - nSkip;
+  const tp = (k, v) => `<div class="stp"><button type="button" class="rb" data-act="clw-step" data-k="${k}" data-d="-1" aria-label="Раньше: ${k === 'from' ? 'начало' : 'конец'} окна">${icon('minus')}</button><output class="stv" style="min-width:56px">${v}</output><button type="button" class="rb" data-act="clw-step" data-k="${k}" data-d="1" aria-label="Позже: ${k === 'from' ? 'начало' : 'конец'} окна">${icon('plus')}</button></div>`;
+  return `<div class="stack">
+    <section class="card"><h2>Окно уборки по умолчанию</h2>
+      <p class="muted" style="font-size:.9rem">Время, когда гостей нет на борту (порт, экскурсии).</p>
+      <div class="agebar"><div class="fld" style="flex-direction:row;align-items:center;gap:10px"><span class="lb" style="text-transform:none;letter-spacing:0">С</span>${tp('from', w.from)}</div><div class="fld" style="flex-direction:row;align-items:center;gap:10px"><span class="lb" style="text-transform:none;letter-spacing:0">До</span>${tp('to', w.to)}</div></div>
+    </section>
+    <div class="seg" role="group" aria-label="День">${Array.from({ length: CLEAN_DAYS }, (_, i) => `<button type="button" class="seg-b" data-act="cl-sday" data-day="${i}" aria-pressed="${d === i}">${cleanDayName(i)}</button>`).join('')}</div>
+    <div class="cl-sum"><span class="pill">${icon('broom')}Убрать: ${nTodo}</span><span class="pill on">Убрано: ${nDone}</span><span class="pill warn">Отказались: ${nSkip}</span></div>
+    <section class="card"><div class="card-h"><h2>Каюты, ${fmtDay(atTime(dayKey, '12:00'))}</h2><span class="pill">${list.length}</span></div><div class="rows">
+      ${list.length ? list.map(x => `<div class="row"><div><div class="rt">Каюта ${esc(x.cabin)}${x.name ? ' · ' + esc(x.name) : ''}</div><div class="rs">${x.p.mode === 'skip' ? 'Гость отказался от уборки' : 'Уборка ' + x.p.label}</div></div>
+        <div class="lead-w">${cleanPill(x.p)}${x.p.mode === 'skip' ? '' : `<button type="button" class="btn sm ${x.p.done ? 'ghost' : ''}" data-act="cl-done" data-cabin="${esc(x.cabin)}" data-day="${dayKey}" data-name="${esc(x.name)}">${x.p.done ? 'Снять отметку' : 'Убрано'}</button>`}</div></div>`).join('') : '<p class="empty">Пассажиров пока нет.</p>'}
+    </div></section>
+  </div>`;
+}
+
 /* ==== Еда ==== */
 const cartItems = () => Object.entries(state.cart).map(([id, q]) => { const it = ALL_ITEMS.find(x => x.id === id); return it ? { id, name: it.name, price: it.price, qty: q } : null; }).filter(Boolean);
 const cartTotal = () => cartItems().reduce((s, i) => s + i.price * i.qty, 0);
@@ -948,12 +1049,14 @@ const TABS = [
   { v: 'restaurants', ic: 'dining', s: 'Рестораны', l: 'Рестораны' },
   { v: 'events', ic: 'cal', s: 'События', l: 'Мероприятия' },
   { v: 'cabin', ic: 'sliders', s: 'Каюта', l: 'Управление каютой' },
-  { v: 'food', ic: 'cloche', s: 'Еда', l: 'Доставка еды' }
+  { v: 'food', ic: 'cloche', s: 'Еда', l: 'Доставка еды' },
+  { v: 'cleaning', ic: 'broom', s: 'Уборка', l: 'Уборка' }
 ];
 function agenda() {
   const now = Date.now(), items = [];
   activeBookings().forEach(b => items.push({ ts: b.startTs, ic: 'dining', t: `${REST(b.restId).name} · стол ${b.table}`, s: `${fmtDay(b.startTs)}, ${b.time}`, lb: 'до брони', zero: 'Идёт' }));
   activeSignups().forEach(s => items.push({ ts: s.startTs, ic: 'cal', t: ACT(s.actId).title, s: `${fmtDay(s.startTs)}, ${s.time}`, lb: 'до начала', zero: 'Идёт' }));
+  { const nc = nextCleaning(); if (nc) items.push({ ts: nc.p.startTs, ic: 'broom', t: 'Уборка каюты', s: `${fmtDay(nc.p.startTs)}, ${nc.p.short}`, lb: 'до уборки', zero: 'Идёт' }); }
   state.orders.filter(o => o.stage < 3).forEach(o => items.push({ ts: o.deliverAt, ic: 'cloche', t: `Заказ: ${ORDER_STAGES[o.stage].toLowerCase()}`, s: o.asap ? 'Как можно скорее' : `К ${hhmm(new Date(o.deliverAt))}`, lb: 'доставка', zero: 'Скоро' }));
   Object.keys(state.timers).forEach(k => items.push({ ts: state.timers[k].endsAt, ic: 'clock', t: timerTitle(k), s: `В ${hhmm(new Date(state.timers[k].endsAt))}`, lb: 'таймер', zero: 'Сейчас' }));
   return items.sort((a, b) => a.ts - b.ts).slice(0, 6).map(i => ({ ...i, now }));
@@ -962,12 +1065,14 @@ function viewDashboard() {
   const d = new Date(), h = d.getHours();
   const hello = h < 5 ? 'Доброй ночи' : h < 12 ? 'Доброе утро' : h < 18 ? 'Добрый день' : 'Добрый вечер';
   const nb = activeBookings().length, ns = activeSignups().length, nt = Object.keys(state.timers).length, no = state.orders.filter(o => o.stage < 3).length;
+  const ncl = nextCleaning();
   const tile = (k, ic, label) => `<button type="button" class="stat" data-act="nav" data-view="cabin" aria-label="${label}, открыть управление каютой">${icon(ic)}<span class="stat-v" data-status="${k}"></span><span class="stat-l">${label}</span><span class="meter" data-meter="${k}"><i></i></span></button>`;
   const cards = [
     { v: 'restaurants', ic: 'dining', t: 'Рестораны', s: nb ? `${nb} ${plural(nb, ['бронь', 'брони', 'броней'])}` : 'Столики на борту' },
     { v: 'events', ic: 'cal', t: 'Мероприятия', s: ns ? `${ns} ${plural(ns, ['запись', 'записи', 'записей'])}` : 'Бассейн, спа, детям' },
     { v: 'cabin', ic: 'sliders', t: 'Управление каютой', s: nt ? `${nt} ${plural(nt, ['таймер', 'таймера', 'таймеров'])}` : 'Свет, климат, техника' },
-    { v: 'food', ic: 'cloche', t: 'Доставка еды', s: no ? `${no} ${plural(no, ['заказ', 'заказа', 'заказов'])} в работе` : 'Меню 24 часа' }
+    { v: 'food', ic: 'cloche', t: 'Доставка еды', s: no ? `${no} ${plural(no, ['заказ', 'заказа', 'заказов'])} в работе` : 'Меню 24 часа' },
+    { v: 'cleaning', ic: 'broom', t: 'Уборка каюты', s: ncl ? `${ncl.d === 0 ? 'Сегодня' : ncl.d === 1 ? 'Завтра' : fmtDay(ncl.p.startTs)}, ${ncl.p.short}` : 'Выберите время' }
   ];
   const ag = agenda();
   return `<div class="stack">
@@ -988,7 +1093,7 @@ function viewCabin() {
   <div class="vh"><span class="eyebrow">Каюта ${esc(CABIN.number)}</span><h1 tabindex="-1">Управление каютой</h1><p>Свет, климат и техника. Изменения сразу видны на главной.</p></div>
   <div class="cgrid">${lightCard()}${climateCard('temp')}${climateCard('hum')}${devicesCard()}</div></div>`;
 }
-const VIEWS = { dashboard: viewDashboard, restaurants: viewRestaurants, events: viewEvents, cabin: viewCabin, food: viewFood };
+const VIEWS = { dashboard: viewDashboard, restaurants: viewRestaurants, events: viewEvents, cabin: viewCabin, food: viewFood, cleaning: viewCleaning };
 
 /* ==== Рендер и тик ==== */
 function paint() {
@@ -1033,10 +1138,16 @@ function tick() {
   // Чистка общих баз: просроченные брони (startTs + 2 ч < now) и записи
   { const gb = getGlobalBookings(), kb = gb.filter(activeBk); if (kb.length !== gb.length) saveGlobalBookings(kb);
     const ga = getGlobalActs(), ka = ga.filter(activeAct); if (ka.length !== ga.length) saveGlobalActs(ka); }
+  { const gc = getClean(), oldK = dkey(addDays(new Date(), -1)), kc = gc.filter(x => x.dayKey >= oldK); if (kc.length !== gc.length) saveClean(kc); }
   { const go = getGlobalOrders(), ko = go.filter(o => o.deliverAt + 3 * 3600000 > Date.now()); if (ko.length !== go.length) saveGlobalOrders(ko); }
   if (!state) {
     // панель персонала: тикают таймеры, а список броней обновляется при изменениях
     if (!$('#staff').hidden) {
+      if (staffSession.role === 'clean') {
+        const cs = JSON.stringify([getClean(), getCleanWin(), readUsers().length]);
+        if (staffSig !== null && cs !== staffSig) renderStaff();
+        staffSig = cs;
+      }
       if (staffSession.role === 'rest' || staffSession.role === 'fun') {
         if (staffSession.role === 'rest' && staffUI.tab === 'orders') { const os = getGlobalOrders().map(o => o.id + stageOf(o, Date.now())).join(','); if (staffOrdSig !== os) { staffOrdSig = os; renderStaff(); } }
         const sig = staffSession.role === 'rest' ? getGlobalBookings().map(b => b.id).join(',') : getGlobalActs().map(b => b.id).join(',');
@@ -1077,15 +1188,16 @@ function tick() {
   const tsig = state.view === 'restaurants' ? getTables(ui.book.restId).map(t => `${t.n}:${t.seats}:${t.open ? 1 : 0}`).join(',') + '#' + getGlobalBookings().length : '';
   // Вкладка «Активности»: перерисовка, когда другой гость занял/освободил место
   const asig = state.view === 'events' ? getGlobalActs().map(x => x.id).join(',') : '';
-  const sig = activeBookings().length + '|' + activeSignups().length + '|' + tsig + '|' + asig;
+  const csig = JSON.stringify([getClean().filter(x => x.cabin === CABIN.number), getCleanWin()]);
+  const sig = activeBookings().length + '|' + activeSignups().length + '|' + tsig + '|' + asig + '|' + csig;
   if (lastSig !== null && sig !== lastSig) changed = true;
   lastSig = sig;
   if (changed) { save(); render(); } else paint();
 }
 
 /* ==== ПАНЕЛИ ПЕРСОНАЛА ==== */
-const staffUI = { tab: 'bookings' };
-const STAFF = { rest: { name: 'Ресторан' }, fun: { name: 'Развлечения' }, reception: { name: 'Ресепшн' } };
+const staffUI = { tab: 'bookings', clDay: 0 };
+const STAFF = { rest: { name: 'Ресторан' }, fun: { name: 'Развлечения' }, clean: { name: 'Клининг' }, reception: { name: 'Ресепшн' } };
 function renderStaff() {
   const role = staffSession.role, cfg = STAFF[role];
   if (!cfg) return;
@@ -1093,10 +1205,10 @@ function renderStaff() {
   $('#staffTitle').textContent = title;
   $('#staffRoleTitle').textContent = title;
   $('#staffChip').textContent = `Сотрудник · ${cfg.name}`;
-  const tabs = role === 'rest' ? [['bookings', 'Брони'], ['orders', 'Заказы'], ['tables', 'Столы']] : role === 'fun' ? [['main', 'Записи']] : [['main', 'Пассажиры']];
+  const tabs = role === 'rest' ? [['bookings', 'Брони'], ['orders', 'Заказы'], ['tables', 'Столы']] : role === 'fun' ? [['main', 'Записи']] : role === 'clean' ? [['main', 'График уборки']] : [['main', 'Пассажиры']];
   if (role === 'rest' && !['bookings', 'orders', 'tables'].includes(staffUI.tab)) staffUI.tab = 'bookings';
   $('#staffTabs').innerHTML = tabs.map(([k, l]) => `<button type="button" class="admin-tab ${role === 'rest' ? (staffUI.tab === k ? 'active' : '') : 'active'}" data-act="staff-tab" data-tab="${k}">${l}</button>`).join('');
-  $('#staffView').innerHTML = role === 'rest' ? (staffUI.tab === 'tables' ? viewTablesAdmin() : staffUI.tab === 'orders' ? viewOrdersAdmin() : viewRestaurantAdmin()) : role === 'fun' ? viewFunAdmin() : viewReceptionAdmin();
+  $('#staffView').innerHTML = role === 'rest' ? (staffUI.tab === 'tables' ? viewTablesAdmin() : staffUI.tab === 'orders' ? viewOrdersAdmin() : viewRestaurantAdmin()) : role === 'fun' ? viewFunAdmin() : role === 'clean' ? viewCleanAdmin() : viewReceptionAdmin();
   applyArmed();
   paint();
 }
@@ -1523,6 +1635,7 @@ function renderAuth() {
         <button type="button" class="seg-b" data-act="role-mode" data-role="guest" aria-pressed="${isGuest}">Гость</button>
         <button type="button" class="seg-b" data-act="role-mode" data-role="rest" aria-pressed="${isRest}">Ресторан</button>
         <button type="button" class="seg-b" data-act="role-mode" data-role="fun" aria-pressed="${isFun}">Развлечения</button>
+        <button type="button" class="seg-b" data-act="role-mode" data-role="clean" aria-pressed="${authUI.role === 'clean'}">Клининг</button>
         <button type="button" class="seg-b" data-act="role-mode" data-role="reception" aria-pressed="${authUI.role === 'reception'}">Ресепшн</button>
       </div>
       ${isGuest ? `
@@ -1574,6 +1687,7 @@ function submitStaffAuth() {
   if (pass !== '123') return authFail('Неверный код доступа', 'st-pass');
   if (authUI.role === 'rest') enterStaff('rest', $('#st-rest').value);
   else if (authUI.role === 'fun') enterStaff('fun', null, $('#st-cat').value);
+  else if (authUI.role === 'clean') enterStaff('clean');
   else enterStaff('reception');
 }
 function submitReception() {
@@ -1594,6 +1708,45 @@ Object.assign(ACTIONS, {
   'auth-submit'() { submitAuth(); return false; },
   'staff-submit'() { submitStaffAuth(); return false; },
   'reception-submit'() { submitReception(); return false; }
+});
+// Клининг: гость
+Object.assign(ACTIONS, {
+  'cl-day'(el) { ui.clDay = Number(el.dataset.day); },
+  'cl-mode'(el) {
+    const dayKey = dkey(addDays(new Date(), ui.clDay)), m = el.dataset.mode, p = cleanPlan(CABIN.number, dayKey);
+    if (p.done) { toast('Каюта уже убрана', 'warn'); return false; }
+    if (p.locked) { toast('Уборка уже началась, изменить нельзя', 'warn'); return false; }
+    if (m === 'custom') { ui.clSel[dayKey] = 'custom'; return; }
+    delete ui.clSel[dayKey];
+    setClean(CABIN.number, CABIN.guest, dayKey, m);
+    toast(m === 'skip' ? `Уборка отменена: ${fmtDay(atTime(dayKey, '12:00'))}` : 'Уборка по умолчанию', m === 'skip' ? 'info' : 'ok');
+  },
+  'cl-slot'(el) {
+    const dayKey = el.dataset.day, t = el.dataset.time, p = cleanPlan(CABIN.number, dayKey);
+    if (p.done || p.locked) { toast('Изменить уборку уже нельзя', 'warn'); return false; }
+    if (atTime(dayKey, t) <= Date.now()) { toast('Это время уже прошло', 'warn'); return false; }
+    setClean(CABIN.number, CABIN.guest, dayKey, 'custom', t);
+    ui.clSel[dayKey] = 'custom';
+    toast(`Уборка назначена на ${t}`);
+  },
+  // Клининг: персонал
+  'cl-sday'(el) { staffUI.clDay = Number(el.dataset.day); renderStaff(); return false; },
+  'clw-step'(el) {
+    const w = getCleanWin(), k = el.dataset.k, d = Number(el.dataset.d);
+    let f = toMin(w.from) / 60, t = toMin(w.to) / 60;
+    if (k === 'from') f = clamp(f + d, 6, 20); else t = clamp(t + d, 7, 22);
+    if (t <= f) { if (k === 'from') t = f + 1; else f = t - 1; }
+    saveCleanWin({ from: `${pad(f)}:00`, to: `${pad(t)}:00` });
+    renderStaff(); return false;
+  },
+  'cl-done'(el) {
+    const cabin = el.dataset.cabin, dayKey = el.dataset.day, all = getClean();
+    let r = all.find(x => x.cabin === cabin && x.dayKey === dayKey);
+    if (!r) { r = { id: cabin + '|' + dayKey, cabin, guestName: el.dataset.name || '', dayKey, mode: 'auto', time: null, done: false }; all.push(r); }
+    r.done = !r.done; saveClean(all);
+    toast(r.done ? `Каюта ${cabin} убрана` : `Отметка снята: каюта ${cabin}`, 'info');
+    renderStaff(); return false;
+  }
 });
 document.addEventListener('keydown', e => {
   if (e.key !== 'Enter' || e.isComposing || e.target.tagName !== 'INPUT') return;
