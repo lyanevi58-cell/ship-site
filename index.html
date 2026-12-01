@@ -53,9 +53,9 @@ h1,h2,h3,p,ol,ul{margin:0}
 .mini .ic{width:16px;height:16px;color:var(--sand)}
 .cabin-chip{display:none;padding:6px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.28);font:600 .8rem var(--f-mono);white-space:nowrap}
 
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;background:var(--bar);border-top:1px solid rgba(255,255,255,.14);
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(7,1fr);gap:2px;background:var(--bar);border-top:1px solid rgba(255,255,255,.14);
   padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
-.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;padding:6px 1px;border:0;border-radius:12px;background:none;color:var(--bar-mut);font:600 .66rem/1.1 var(--f-body);transition:background .2s,color .2s}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;padding:6px 1px;border:0;border-radius:12px;background:none;color:var(--bar-mut);font:600 .62rem/1.1 var(--f-body);transition:background .2s,color .2s;min-width:0}
 .tab .ic{width:24px;height:24px}
 .tab[aria-current="page"]{color:#fff;background:rgba(255,255,255,.12)}
 .tab[aria-current="page"] .ic{color:var(--sand)}
@@ -91,10 +91,12 @@ main{padding-block:20px; padding-bottom:100px; flex:1; width:100%;}
 .chips.scroll{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
 .chip{min-height:44px;padding:8px 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--surface);font-weight:600;white-space:nowrap;transition:background .2s,color .2s}
 .chip[aria-pressed="true"]{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
+.chip[disabled]{opacity:.45;cursor:not-allowed}
 .chip .ic{width:18px;height:18px;margin-right:6px;vertical-align:-3px}
 .seg{display:inline-grid;grid-auto-flow:column;gap:4px;padding:4px;background:var(--surface-2);border-radius:14px;align-self:flex-start}
 .seg-b{min-height:44px;padding:6px 14px;border-radius:10px;border:0;background:transparent;font-weight:700;color:var(--muted)}
 .seg-b[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(11,37,69,.18)}
+.seg-b[disabled]{opacity:.5;cursor:not-allowed}
 .rb{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);flex:none}
 .rb[disabled]{opacity:.4;cursor:not-allowed}
 .stp{display:inline-flex;align-items:center;gap:8px}
@@ -145,7 +147,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 .clock{font:600 clamp(2.6rem,12vw,3.8rem)/1 var(--f-mono);letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:6px 0}
 .clock small{font-size:.4em;color:var(--sand);letter-spacing:0}
 .hero-date{color:#CFE0EE;text-transform:capitalize}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .stat{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;padding:14px;border-radius:16px;background:var(--surface);border:1px solid var(--line);min-height:104px;min-width:0;box-shadow:var(--shadow)}
 .stat .ic{color:var(--teal-ink);width:22px;height:22px}
 .stat-v{font:600 clamp(1.05rem,4.6vw,1.5rem)/1 var(--f-mono);font-variant-numeric:tabular-nums}
@@ -166,7 +168,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 .row .rt{font-weight:700}
 .row .rs{color:var(--muted);font-size:.9rem}
 .row .ic.lead{width:22px;height:22px;color:var(--teal-ink)}
-.row .lead-w{display:flex;gap:12px;align-items:center}
+.row .lead-w{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 
 /* Рестораны */
 .rgrid{display:grid;grid-template-columns:1fr;gap:14px}
@@ -202,10 +204,12 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 .confirm h2{font:700 1.2rem var(--f-disp)}
 .confirm .ic.big{width:30px;height:30px;color:var(--ok)}
 .code{font:600 .9rem var(--f-mono)}
+.xbox{display:flex;flex-direction:column;gap:12px;padding:14px;border-radius:14px;background:var(--surface-2);min-width:0}
 
 /* Мероприятия */
 .agrid{display:grid;gap:14px;grid-template-columns:1fr}
 .acard h3{font:700 1.1rem/1.25 var(--f-disp)}
+.xgrid{display:grid;gap:14px;grid-template-columns:1fr}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
 .slot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;border-radius:12px;border:1.5px solid var(--teal);background:var(--surface);padding:6px}
@@ -218,7 +222,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 
 /* Каюта */
 .cgrid{display:grid;gap:18px;grid-template-columns:1fr}
-.dgrid{display:grid;gap:14px;grid-template-columns:1fr}
+.dgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
 .dev{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--bg);min-width:0}
 .dev-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .dev-h b{display:flex;align-items:center;gap:10px;font:700 1.05rem var(--f-disp)}
@@ -299,7 +303,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
   .out .t{display:inline}
   .rgrid{grid-template-columns:repeat(2,1fr)}
   .agrid{grid-template-columns:repeat(2,1fr)}
-  .dgrid{grid-template-columns:repeat(3,1fr)}
+  .xgrid{grid-template-columns:repeat(2,1fr)}
 }
 @media (min-width:900px){
   .tabs{position:static;display:flex;gap:4px;background:none;border:0;padding:0;margin-left:10px}
@@ -309,7 +313,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
   main{padding-block:28px 56px}
   .hero{grid-template-columns:1fr auto;align-items:end;padding:30px 32px 62px}
   .hero-r{order:-1}
-  .navs{grid-template-columns:repeat(5,1fr)}
+  .navs{grid-template-columns:repeat(3,1fr)}
   .rgrid{grid-template-columns:repeat(4,1fr)}
   .bgrid{grid-template-columns:1fr 1fr}
   .cgrid{grid-template-columns:1fr 1fr}
@@ -346,7 +350,6 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
     <div class="top-r">
       <div class="mini" aria-label="Состояние каюты">
         <span title="Температура"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/></svg><span data-status="temp"></span></span>
-        <span title="Влажность"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg><span data-status="hum"></span></span>
         <span title="Освещение"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg><span data-status="light"></span></span>
       </div>
       <div class="cabin-chip" id="cabinChip"></div>
@@ -403,12 +406,11 @@ const ICON = {
   cal: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/>',
   sliders: '<path d="M5 4v16M12 4v16M19 4v16"/><circle cx="5" cy="9" r="2"/><circle cx="12" cy="15" r="2"/><circle cx="19" cy="8" r="2"/>',
   cloche: '<path d="M3 18h18"/><path d="M5 18a7 7 0 0 1 14 0"/><path d="M12 8V6M10 6h4"/>',
+  compass: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',
   thermo: '<path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/>',
   drop: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-  kettle: '<path d="M5 20h12l1-10H6z"/><path d="M8 10V8a3 3 0 0 1 6 0v2"/><path d="M18 12h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-2"/>',
-  coffee: '<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10h2a2 2 0 0 1 0 4h-2"/><path d="M8 3v3M12 3v3"/>',
   tv: '<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
   minus: '<path d="M5 12h14"/>',
@@ -419,7 +421,6 @@ const ICON = {
   users: '<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5a3 3 0 0 1 0 6M18 14a6 6 0 0 1 3 6"/>',
   wave: '<path d="M2 9c3-3 5-3 8 0s5 3 8 0 3-2 4-1M2 15c3-3 5-3 8 0s5 3 8 0 3-2 4-1"/>',
   star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
-  flame: '<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-9z"/>',
   broom: '<path d="M15 3l-3.5 7"/><path d="M7 11h9l2 9H5z"/><path d="M9 14l-.5 3M12 14v3M15 14l.5 3"/>',
   trash: '<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>'
 };
@@ -435,6 +436,7 @@ const RESTAURANTS = [
 ];
 const BOOKING_MINUTES = 120; // бронь действует 2 часа
 const BOOKING_MS = BOOKING_MINUTES * 60000;
+const PREP_MS = 25 * 60000; // кухня начинает готовить предзаказ за 25 минут до брони
 const CATS = [
   { id: 'pool', label: 'Бассейн', ic: 'wave' },
   { id: 'kids', label: 'Детские комнаты', ic: 'users' },
@@ -455,6 +457,18 @@ const ACTIVITIES = [
   { id: 'quiz', cat: 'fun', title: 'Квиз «Капитанский час»', place: 'Лекторий, палуба 6', desc: 'Командная викторина о морях и портах.', minAge: 12, maxAge: 99, cap: 30, times: ['19:00'] },
   { id: 'cinema', cat: 'fun', title: 'Кино под звёздами', place: 'Верхняя палуба 13', desc: 'Семейный фильм на большом экране.', minAge: 6, maxAge: 99, cap: 50, times: ['21:30'] },
   { id: 'cocktail', cat: 'fun', title: 'Мастер-класс по коктейлям', place: 'Бар «Компас», палуба 6', desc: 'Три авторских коктейля с бармен-шефом.', minAge: 18, maxAge: 99, cap: 16, times: ['17:30'] }
+];
+/* Экскурсии: day — через сколько дней от сегодня (демо-расписание). meet — сбор у трапа, ret — рейсы обратного трансфера */
+const EXC_CUT = 30 * 60000; // за 30 минут до сбора отметки закрываются
+const EXCURSIONS = [
+  { id: 'x1', day: 0, port: 'Хельсинки', title: 'Обзорная экскурсия по Хельсинки', desc: 'Сенатская площадь, Успенский собор, набережная и смотровые площадки.', meet: '13:00', place: 'Палуба 5, главный трап', dur: '3,5 часа', ret: ['16:30', '18:00'], price: 3200 },
+  { id: 'x2', day: 0, port: 'Хельсинки', title: 'Крепость Суоменлинна', desc: 'Паромом на остров-крепость, прогулка по бастионам и музею.', meet: '14:00', place: 'Палуба 5, главный трап', dur: '4 часа', ret: ['18:00'], price: 3900 },
+  { id: 'x3', day: 1, port: 'Таллин', title: 'Старый город пешком', desc: 'Ратушная площадь, Вышгород, башня Длинный Герман.', meet: '09:30', place: 'Палуба 5, главный трап', dur: '4 часа', ret: ['13:30', '15:00'], price: 2800 },
+  { id: 'x4', day: 1, port: 'Таллин', title: 'Кадриорг и Певческое поле', desc: 'Дворцовый парк, музей Кумu и Певческое поле на автобусе.', meet: '10:00', place: 'Палуба 5, главный трап', dur: '3 часа', ret: ['13:30'], price: 2400 },
+  { id: 'x5', day: 2, port: 'Стокгольм', title: 'Гамла-Стан и музей «Васа»', desc: 'Старый город и военный корабль XVII века.', meet: '09:00', place: 'Палуба 5, главный трап', dur: '5 часов', ret: ['14:00', '16:00'], price: 4500 },
+  { id: 'x6', day: 2, port: 'Стокгольм', title: 'Архипелаг на катере', desc: 'Морская прогулка между островами с остановкой на обед.', meet: '11:00', place: 'Палуба 5, главный трап', dur: '3 часа', ret: ['14:00'], price: 5200 },
+  { id: 'x7', day: 4, port: 'Рига', title: 'Старая Рига и Центральный рынок', desc: 'Домский собор, Три брата и павильоны рынка.', meet: '10:00', place: 'Палуба 5, главный трап', dur: '4 часа', ret: ['14:00', '16:00'], price: 2600 },
+  { id: 'x8', day: 5, port: 'Гданьск', title: 'Старый город и янтарный музей', desc: 'Длинный рынок, Мариацкая улица и музей янтаря.', meet: '09:30', place: 'Палуба 5, главный трап', dur: '4,5 часа', ret: ['14:00', '16:30'], price: 3100 }
 ];
 const FOOD_CATS = [
   { id: 'breakfast', label: 'Завтрак' }, { id: 'lunch', label: 'Обед' },
@@ -511,19 +525,19 @@ const menuFor = (rid, cat) => MENU[cat].filter(i => !i.r || i.r.includes(rid));
 const foodCatsFor = rid => FOOD_CATS.filter(c => menuFor(rid, c.id).length);
 const availableAt = (rid, itemId) => { const it = ALL_ITEMS.find(x => x.id === itemId); return !!it && (!it.r || it.r.includes(rid)); };
 const ALL_ITEMS = [].concat(...Object.values(MENU));
+// Из умной техники в каюте остался только телевизор
 const DEVICES = [
-  { id: 'kettle', name: 'Чайник', ic: 'kettle', autoOpts: [3, 5, 10], heat: { 60: 15000, 80: 30000, 100: 45000 } },
-  { id: 'coffee', name: 'Кофемашина', ic: 'coffee', autoOpts: [5, 10, 20], heat: 20000 },
-  { id: 'tv', name: 'Телевизор', ic: 'tv', autoOpts: [0, 30, 60, 120], heat: 0 }
+  { id: 'tv', name: 'Телевизор', ic: 'tv', autoOpts: [0, 30, 60, 120] }
 ];
 const SCENES = { day: { label: 'День', level: 100 }, evening: { label: 'Вечер', level: 60 }, night: { label: 'Ночь', level: 15 }, cinema: { label: 'Кино', level: 25 } };
-const STEP = { light: 5, temp: 1, hum: 5 };
+const STEP = { light: 5, temp: 1 };
 const ORDER_STAGES = ['Принят', 'Готовится', 'В пути', 'Доставлен'];
 const STAGE_MS = [10000, 40000, 30000];
 const ORDER_TOTAL = STAGE_MS.reduce((a, b) => a + b, 0);
 const STAGE_TOAST = [null, 'Заказ готовится', 'Заказ в пути', 'Заказ доставлен. Приятного аппетита!'];
 const REST = id => RESTAURANTS.find(r => r.id === id);
 const ACT = id => ACTIVITIES.find(a => a.id === id);
+const EXC = id => EXCURSIONS.find(x => x.id === id);
 
 const USERS_KEY = 'db_users';
 const SESSION_KEY = 'db_session';
@@ -532,6 +546,7 @@ const LEGACY_KEY = 'ship-guest-cabin-v1';
 const MANIFEST_KEY = 'db_manifest';
 const REST_BOOKINGS_KEY = 'db_bookings';
 const ACT_KEY = 'db_activities';
+const EXC_KEY = 'db_excursions';
 
 /* ==== Безопасное хранилище: localStorage может быть недоступен ==== */
 const mem = {};
@@ -552,6 +567,15 @@ const saveGlobalActs = arr => lsSet(ACT_KEY, JSON.stringify(arr));
 const ORDERS_KEY = 'db_orders';
 const getGlobalOrders = () => { const a = jget(ORDERS_KEY, []); return Array.isArray(a) ? a : []; };
 const saveGlobalOrders = arr => lsSet(ORDERS_KEY, JSON.stringify(arr));
+// db_excursions — отметки гостей по экскурсиям: { gid, id, exId, dayKey, party, out, back, backTime, meetTs, endTs, boarded, cabin, guestName }
+const getGlobalExc = () => { const a = jget(EXC_KEY, []); return Array.isArray(a) ? a : []; };
+const saveGlobalExc = arr => lsSet(EXC_KEY, JSON.stringify(arr));
+const exSync = r => {
+  const g = getGlobalExc(), i = g.findIndex(x => x.gid === r.gid);
+  const row = Object.assign({}, r, { boarded: i >= 0 ? !!g[i].boarded : false });
+  if (i >= 0) g[i] = row; else g.push(row);
+  saveGlobalExc(g);
+};
 const ACT_MS = 60 * 60000; // запись «живёт» час после начала сеанса
 const activeAct = x => x.startTs + ACT_MS > Date.now();
 // Консольный сброс: resetDB()
@@ -563,16 +587,15 @@ window.resetDB = () => {
 
 const defaults = () => ({
   view: 'dashboard',
-  climate: { light: { on: true, level: 60, scene: 'evening' }, temp: 22, hum: 45, base: { temp: 22, hum: 45 } },
+  climate: { light: { on: true, level: 60, scene: 'evening' }, temp: 22, base: { temp: 22 } },
   timers: {},
   devices: {
-    kettle: { status: 'off', target: 80, autoOff: 5, heatStartedAt: 0, heatDoneAt: 0 },
-    coffee: { status: 'off', autoOff: 10, heatStartedAt: 0, heatDoneAt: 0 },
-    tv: { status: 'off', autoOff: 0, heatStartedAt: 0, heatDoneAt: 0 }
+    tv: { status: 'off', autoOff: 0 }
   },
   bookings: [],
   lastConfirm: null,
   signups: [],
+  excurs: [],
   cart: {},
   orders: [],
   seq: 1
@@ -586,7 +609,12 @@ const loadUser = () => {
   try {
     let raw = lsGet(userKey);
     if (!raw) { const old = lsGet(LEGACY_KEY); if (old) { raw = old; lsDel(LEGACY_KEY); } }
-    if (raw) return merge(defaults(), JSON.parse(raw));
+    if (raw) {
+      const st = merge(defaults(), JSON.parse(raw));
+      // Чистим таймеры удалённых функций (влажность, чайник, кофемашина)
+      ['hum', 'dev:kettle', 'dev:coffee'].forEach(k => { delete st.timers[k]; });
+      return st;
+    }
   } catch (e) { }
   return defaults();
 };
@@ -612,8 +640,10 @@ const saveTables = (rid, arr) => {
 };
 
 const freshUI = () => ({
-  book: { restId: 'horizon', date: dkey(new Date()), time: null, guests: 2, table: null },
+  book: { restId: 'horizon', date: dkey(new Date()), time: null, guests: 2, table: null, pre: {} },
+  preOpen: false, preCat: null, preEdit: null,
   evCat: 'pool', evDay: 0, age: 30, clDay: 0, clSel: {},
+  exDay: 'all', exParty: 1,
   foodCat: 'breakfast', deliver: 'asap', foodRest: 'horizon',
   pick: {}, armed: null
 });
@@ -661,7 +691,6 @@ function timerTitle(key) {
   const c = state.climate;
   if (key === 'light') return 'Свет: выключение';
   if (key === 'temp') return `Температура: возврат к ${c.base.temp} °C`;
-  if (key === 'hum') return `Влажность: возврат к ${c.base.hum}%`;
   const d = DEVICES.find(x => 'dev:' + x.id === key);
   return d ? `${d.name}: автоотключение` : key;
 }
@@ -675,13 +704,11 @@ const sceneFor = level => Object.keys(SCENES).find(k => SCENES[k].level === leve
 function statusVal(k) {
   const c = state.climate;
   if (k === 'temp') return `${c.temp} °C`;
-  if (k === 'hum') return `${c.hum}%`;
   return c.light.on && c.light.level > 0 ? `${c.light.level}%` : 'Выкл';
 }
 function meterVal(k) {
   const c = state.climate;
   if (k === 'temp') return (c.temp - 16) / 14 * 100;
-  if (k === 'hum') return (c.hum - 30) / 40 * 100;
   return c.light.on ? c.light.level : 0;
 }
 function updateStatus() {
@@ -693,11 +720,9 @@ function setClimate(key, v) {
   const c = state.climate;
   if (key === 'light') { c.light.level = clamp(v, 0, 100); if (c.light.level > 0) c.light.on = true; c.light.scene = sceneFor(c.light.level); }
   if (key === 'temp') c.temp = clamp(v, 16, 30);
-  if (key === 'hum') c.hum = clamp(v, 30, 70);
 }
 Timers.handlers.light = () => { state.climate.light.on = false; toast('Таймер сработал: свет выключен'); };
 Timers.handlers.temp = () => { state.climate.temp = state.climate.base.temp; toast(`Таймер сработал: температура ${state.climate.base.temp} °C`); };
-Timers.handlers.hum = () => { state.climate.hum = state.climate.base.hum; toast(`Таймер сработал: влажность ${state.climate.base.hum}%`); };
 
 function sliderHTML(key, o) {
   const v = o.value, p = (v - o.min) / (o.max - o.min) * 100;
@@ -719,26 +744,23 @@ function lightCard() {
     ${timerBlock('light', 'свет выключится')}
   </section>`;
 }
-function climateCard(key) {
-  const c = state.climate, isT = key === 'temp';
-  const val = isT ? c.temp : c.hum, base = c.base[key];
-  return `<section class="card" aria-labelledby="h-${key}">
-    <div class="card-h"><div class="t">${icon(isT ? 'thermo' : 'drop')}<h2 id="h-${key}">${isT ? 'Температура' : 'Влажность'}</h2></div></div>
-    <div class="big-v"><span data-val="${key}">${val}</span><small>${isT ? '°C' : '%'}</small></div>
-    ${sliderHTML(key, isT ? { min: 16, max: 30, value: val, label: 'Температура, °C' } : { min: 30, max: 70, value: val, label: 'Влажность, %' })}
-    <div class="base-r"><span>Базовое значение: <b data-base="${key}">${base}${isT ? ' °C' : '%'}</b></span><button type="button" class="btn ghost sm" data-act="base-set" data-key="${key}">Запомнить текущее</button></div>
-    ${timerBlock(key, 'вернёмся к базовому')}
+function tempCard() {
+  const c = state.climate, val = c.temp, base = c.base.temp;
+  return `<section class="card" aria-labelledby="h-temp">
+    <div class="card-h"><div class="t">${icon('thermo')}<h2 id="h-temp">Температура</h2></div></div>
+    <div class="big-v"><span data-val="temp">${val}</span><small>°C</small></div>
+    ${sliderHTML('temp', { min: 16, max: 30, value: val, label: 'Температура, °C' })}
+    <div class="base-r"><span>Базовое значение: <b data-base="temp">${base} °C</b></span><button type="button" class="btn ghost sm" data-act="base-set" data-key="temp">Запомнить текущее</button></div>
+    ${timerBlock('temp', 'вернёмся к базовому')}
   </section>`;
 }
 
-const heatMs = d => d.id === 'kettle' ? d.heat[state.devices.kettle.target] : d.heat;
 function deviceOn(id) {
   const d = DEVICES.find(x => x.id === id), s = state.devices[id], now = Date.now();
   if (s.status !== 'off') return;
-  const h = heatMs(d);
-  s.status = h > 0 ? 'heating' : 'on'; s.heatStartedAt = now; s.heatDoneAt = now + h;
+  s.status = 'on';
   if (s.autoOff > 0) Timers.start('dev:' + id, now + s.autoOff * 60000);
-  toast(`${d.name} включён${id === 'kettle' ? `: нагрев до ${s.target} °C` : ''}`);
+  toast(`${d.name} включён`);
 }
 function deviceOff(id, silent) {
   const d = DEVICES.find(x => x.id === id), s = state.devices[id];
@@ -749,15 +771,13 @@ DEVICES.forEach(d => { Timers.handlers['dev:' + d.id] = () => { state.devices[d.
 
 function deviceCard(d) {
   const s = state.devices[d.id], t = state.timers['dev:' + d.id];
-  const pill = s.status === 'off' ? '<span class="pill">Выключен</span>' : s.status === 'heating' ? `<span class="pill heat">${icon('flame')}Нагрев</span>` : '<span class="pill on">Включён</span>';
+  const pill = s.status === 'off' ? '<span class="pill">Выключен</span>' : '<span class="pill on">Включён</span>';
   let body = '';
   if (s.status === 'off') {
-    if (d.id === 'kettle') body += `<div class="lbl">Температура воды</div><div class="chips" role="group" aria-label="Температура воды">${[60, 80, 100].map(v => `<button type="button" class="chip" data-act="dev-temp" data-v="${v}" aria-pressed="${s.target === v}">${v} °C</button>`).join('')}</div>`;
     body += `<div class="lbl">Автоотключение</div><div class="chips" role="group" aria-label="Автоотключение ${d.name}">${d.autoOpts.map(m => `<button type="button" class="chip" data-act="dev-auto" data-id="${d.id}" data-v="${m}" aria-pressed="${s.autoOff === m}">${m ? m + ' мин' : 'Без таймера'}</button>`).join('')}</div>`;
     body += `<button type="button" class="btn primary" data-act="dev-on" data-id="${d.id}">${icon('power')}Включить удалённо</button>`;
   } else {
-    if (s.status === 'heating') body += `<div class="lbl">${d.id === 'kettle' ? `Нагрев до ${s.target} °C` : 'Прогрев'}</div>${Timers.badge(s.heatDoneAt, s.heatStartedAt, { label: 'до готовности', bar: true })}`;
-    else body += `<p class="ok-t">${d.id === 'kettle' ? `Готов: ${s.target} °C` : d.id === 'coffee' ? 'Готова к приготовлению' : 'Работает'}</p>`;
+    body += '<p class="ok-t">Работает</p>';
     body += t ? `<div class="lbl">Автоотключение</div>${Timers.badge(t.endsAt, t.startedAt, { label: 'выключится через', bar: true })}` : '<p class="muted">Автоотключение не задано</p>';
     body += `<button type="button" class="btn" data-act="dev-off" data-id="${d.id}">${icon('power')}Выключить</button>`;
   }
@@ -775,6 +795,24 @@ const overlaps = (a, b) => Math.abs(a - b) < BOOKING_MS;
 const tableTaken = (rid, ts, n) => state.bookings.concat(getGlobalBookings()).some(x => x.restId === rid && x.table === n && overlaps(x.startTs, ts));
 // У гостя уже есть бронь (в любом ресторане), пересекающаяся по времени
 const guestConflict = ts => state.bookings.some(x => activeBk(x) && overlaps(x.startTs, ts));
+
+/* Предзаказ блюд к брони: кухня видит его заранее и готовит к времени брони */
+const preLocked = b => b.startTs - PREP_MS <= Date.now();
+const preItems = (rid, pre) => Object.entries(pre || {}).map(([id, q]) => { const it = ALL_ITEMS.find(x => x.id === id); return it && q > 0 && availableAt(rid, id) ? { id, name: it.name, price: it.price, qty: q } : null; }).filter(Boolean);
+const preTotal = items => items.reduce((s, i) => s + i.price * i.qty, 0);
+const preCount = items => items.reduce((s, i) => s + i.qty, 0);
+const preTarget = t => (t === 'edit' && ui.preEdit) ? ui.preEdit.pre : ui.book.pre;
+function preorderHTML(rid, pre, target) {
+  const cats = foodCatsFor(rid);
+  if (!cats.some(c => c.id === ui.preCat)) ui.preCat = cats[0].id;
+  const items = menuFor(rid, ui.preCat), sel = preItems(rid, pre);
+  return `<div class="stack" style="gap:12px">
+    <div class="chips scroll" role="group" aria-label="Разделы меню">${cats.map(c => `<button type="button" class="chip" data-act="pre-cat" data-cat="${c.id}" aria-pressed="${ui.preCat === c.id}">${c.label}</button>`).join('')}</div>
+    <div>${items.map(it => { const q = pre[it.id] || 0; return `<div class="item"><div><div class="n">${it.name}</div><div class="d">${it.desc}</div></div>
+      <div class="act"><span class="price">${rub(it.price)}</span>${q ? `<div class="stp"><button type="button" class="rb" data-act="pre-sub" data-id="${it.id}" data-t="${target}" aria-label="Убрать: ${it.name}">${icon('minus')}</button><output class="stv">${q}</output><button type="button" class="rb" data-act="pre-add" data-id="${it.id}" data-t="${target}" aria-label="Добавить: ${it.name}">${icon('plus')}</button></div>` : `<button type="button" class="btn sm" data-act="pre-add" data-id="${it.id}" data-t="${target}">${icon('plus')}Добавить</button>`}</div></div>`; }).join('')}</div>
+    <div class="tot"><span>Предзаказ · ${preCount(sel)} ${plural(preCount(sel), ['позиция', 'позиции', 'позиций'])}</span><span class="price">${rub(preTotal(sel))}</span></div>
+  </div>`;
+}
 
 function timeSlots(r, dateKey) {
   const out = [], lo = toMin(r.open), hi = toMin(r.close) - BOOKING_MINUTES, now = Date.now();
@@ -794,9 +832,10 @@ function restCard(r) {
   </article>`;
 }
 function bookingRow(b) {
-  const r = REST(b.restId);
-  return `<div class="row"><div><div class="rt">${r.name} · стол ${b.table}</div><div class="rs">${fmtDay(b.startTs)}, ${b.time} · ${b.guests} ${plural(b.guests, ['гость', 'гостя', 'гостей'])} · ${b.code}</div></div>
-    <div class="lead-w">${Timers.badge(b.startTs, Date.now(), { label: 'до брони', zero: 'Идёт' })}<button type="button" class="btn ghost sm" data-act="bk-cancel" data-id="${b.id}" data-confirm="1">Отменить</button></div></div>`;
+  const r = REST(b.restId), pre = b.pre || [], lk = preLocked(b);
+  return `<div class="row"><div><div class="rt">${r.name} · стол ${b.table}</div><div class="rs">${fmtDay(b.startTs)}, ${b.time} · ${b.guests} ${plural(b.guests, ['гость', 'гостя', 'гостей'])} · ${b.code}</div>
+    ${pre.length ? `<div class="rs">Предзаказ: ${pre.map(i => esc(i.name) + ' × ' + i.qty).join(', ')} · ${rub(preTotal(pre))}. Будет готов к ${b.time}.</div>` : ''}</div>
+    <div class="lead-w">${Timers.badge(b.startTs, Date.now(), { label: 'до брони', zero: 'Идёт' })}<button type="button" class="btn ghost sm" data-act="pre-edit" data-id="${b.id}" ${lk ? 'disabled title="Кухня уже начала готовить"' : ''}>${pre.length ? 'Изменить предзаказ' : 'Предзаказ'}</button><button type="button" class="btn ghost sm" data-act="bk-cancel" data-id="${b.id}" data-confirm="1">Отменить</button></div></div>`;
 }
 function viewRestaurants() {
   const b = ui.book, r = REST(b.restId), times = timeSlots(r, b.date), today = dkey(new Date());
@@ -805,10 +844,13 @@ function viewRestaurants() {
   const last = act.find(x => x.id === state.lastConfirm);
   const ready = b.time && b.table;
   const tables = getTables(r.id).filter(t => t.open);
+  const preSel = preItems(r.id, b.pre);
+  const eb = ui.preEdit && state.bookings.find(x => x.id === ui.preEdit.id);
+  if (ui.preEdit && !eb) ui.preEdit = null;
   return `<div class="stack">
-  <div class="vh"><span class="eyebrow">Рестораны на борту</span><h1 tabindex="-1">Столик на вечер</h1><p>Выберите ресторан, дату, время и столик.</p></div>
+  <div class="vh"><span class="eyebrow">Рестораны на борту</span><h1 tabindex="-1">Столик на вечер</h1><p>Выберите ресторан, дату, время и столик. Блюда можно заказать заранее, и к вашему приходу всё будет готово.</p></div>
   <div class="rgrid">${RESTAURANTS.map(restCard).join('')}</div>
-  ${last ? `<section class="confirm" role="status">${icon('check', 'big')}<div><h2>Бронь подтверждена</h2><p>${REST(last.restId).name} · ${fmtDay(last.startTs)}, ${last.time} · ${last.guests} ${plural(last.guests, ['гость', 'гостя', 'гостей'])} · стол ${last.table}</p><p class="code">Код брони ${last.code}</p>${Timers.badge(last.startTs, Date.now(), { label: 'до визита', zero: 'Пора за стол' })}</div><button type="button" class="btn ghost sm" data-act="dismiss-confirm">Скрыть</button></section>` : ''}
+  ${last ? `<section class="confirm" role="status">${icon('check', 'big')}<div><h2>Бронь подтверждена</h2><p>${REST(last.restId).name} · ${fmtDay(last.startTs)}, ${last.time} · ${last.guests} ${plural(last.guests, ['гость', 'гостя', 'гостей'])} · стол ${last.table}</p><p class="code">Код брони ${last.code}</p>${last.pre && last.pre.length ? `<p>Предзаказ принят: ${preCount(last.pre)} ${plural(preCount(last.pre), ['позиция', 'позиции', 'позиций'])}, ${rub(preTotal(last.pre))}. Кухня начнёт готовить в ${hhmm(new Date(last.startTs - PREP_MS))}.</p>` : ''}${Timers.badge(last.startTs, Date.now(), { label: 'до визита', zero: 'Пора за стол' })}</div><button type="button" class="btn ghost sm" data-act="dismiss-confirm">Скрыть</button></section>` : ''}
   <section class="card" aria-labelledby="h-book">
     <div class="card-h"><div class="t">${icon('dining')}<h2 id="h-book">Бронь: ${r.name}</h2></div><span class="pill">${r.open}–${r.close}</span></div>
     <div class="bgrid">
@@ -839,11 +881,22 @@ function viewRestaurants() {
         <div class="legend"><span><i></i>свободен</span><span><i class="b"></i>занят</span><span><i class="s"></i>выбран</span></div>` : '<p class="empty">Ресторан пока не открыл столы для брони.</p>') : '<p class="empty">Сначала выберите время, затем появится схема зала.</p>'}
       </div>
     </div>
-    <button type="button" class="btn primary" data-act="bk-confirm" ${ready ? '' : 'disabled'}>${icon('check')}Подтвердить бронь</button>
+    <div class="xbox">
+      <div class="card-h"><div><div class="rt" style="font-weight:700">Предзаказ блюд <span class="pill">по желанию</span></div>
+        <p class="muted" style="font-size:.9rem">Кухня приготовит блюда ко времени брони${b.time ? ' (' + b.time + ')' : ''}, и вы сразу сядете за готовый стол. Оплата на счёт каюты.</p></div>
+        <button type="button" class="btn ghost sm" data-act="pre-toggle" aria-pressed="${ui.preOpen}">${ui.preOpen ? 'Скрыть меню' : preSel.length ? 'Изменить' : 'Выбрать блюда'}</button></div>
+      ${preSel.length ? `<p class="muted" style="font-size:.9rem">Выбрано: ${preSel.map(i => esc(i.name) + ' × ' + i.qty).join(', ')} · ${rub(preTotal(preSel))}</p>` : ''}
+      ${ui.preOpen ? preorderHTML(r.id, b.pre, 'new') : ''}
+    </div>
+    <button type="button" class="btn primary" data-act="bk-confirm" ${ready ? '' : 'disabled'}>${icon('check')}Подтвердить бронь${preSel.length ? ' с предзаказом' : ''}</button>
     ${ready ? '' : '<p class="muted" style="font-size:.85rem">Выберите время и столик, чтобы подтвердить.</p>'}
   </section>
   <section class="card" aria-labelledby="h-my"><div class="card-h"><h2 id="h-my">Мои брони</h2><span class="pill">${act.length}</span></div>
     <div class="rows">${act.length ? act.map(bookingRow).join('') : '<p class="empty">Активных броней нет. Выберите столик выше.</p>'}</div></section>
+  ${eb ? `<section class="card" aria-labelledby="h-pe"><div class="card-h"><h2 id="h-pe">Предзаказ: ${REST(eb.restId).name}, ${eb.time}</h2></div>
+    <p class="muted" style="font-size:.9rem">Блюда будут готовы к ${eb.time}. Изменить предзаказ можно до ${hhmm(new Date(eb.startTs - PREP_MS))}, потом кухня начнёт готовить.</p>
+    ${preorderHTML(eb.restId, ui.preEdit.pre, 'edit')}
+    <div class="agebar"><button type="button" class="btn primary" data-act="pre-save">${icon('check')}Сохранить предзаказ</button><button type="button" class="btn ghost" data-act="pre-edit-cancel">Отмена</button></div></section>` : ''}
   </div>`;
 }
 
@@ -881,6 +934,66 @@ function viewEvents() {
   <div class="agrid">${list.map(a => actCard(a, dayKey)).join('')}</div>
   <section class="card" aria-labelledby="h-sg"><div class="card-h"><h2 id="h-sg">Мои записи</h2><span class="pill">${my.length}</span></div>
     <div class="rows">${my.length ? my.map(signupRow).join('') : '<p class="empty">Записей пока нет. Выберите время в карточке.</p>'}</div></section>
+  </div>`;
+}
+
+/* ==== Экскурсии и трансферы ==== */
+const exDayKey = x => dkey(addDays(new Date(), x.day));
+const exTs = x => atTime(exDayKey(x), x.meet);
+const exEnd = x => atTime(exDayKey(x), x.ret[x.ret.length - 1]);
+const exDayLabel = d => d === 0 ? 'Сегодня' : d === 1 ? 'Завтра' : fmtDay(addDays(new Date(), d).getTime());
+const activeExc = () => state.excurs.filter(r => r.endTs + 3600000 > Date.now()).sort((a, b) => a.meetTs - b.meetTs);
+const exBackLock = (x, r) => atTime(r.dayKey, r.backTime || x.ret[0]) - EXC_CUT <= Date.now();
+const exBackText = r => r.out !== 'going' ? 'Не едет' : r.back === 'self' ? 'обратно сам(а)' : `обратно трансфером в ${r.backTime}`;
+function excCard(x) {
+  const dayKey = exDayKey(x), key = x.id + '|' + dayKey, r = state.excurs.find(e => e.id === key);
+  const meetTs = exTs(x), now = Date.now(), lockOut = meetTs - EXC_CUT <= now, lockBack = r ? exBackLock(x, r) : false;
+  let ctl;
+  if (!r) {
+    ctl = `<button type="button" class="btn primary" data-act="ex-signup" data-id="${x.id}" ${lockOut ? 'disabled' : ''}>${icon('check')}${meetTs <= now ? 'Сбор уже начался' : lockOut ? 'Запись закрыта' : `Записаться · ${ui.exParty} ${plural(ui.exParty, ['человек', 'человека', 'человек'])}`}</button>`;
+  } else {
+    ctl = `<div class="xbox">
+      <div class="card-h"><span class="lbl">Ваша отметка</span>${r.boarded ? '<span class="pill on">Отмечены на посадке</span>' : r.out === 'going' ? `<span class="pill on">Едете · ${r.party} ${plural(r.party, ['чел.', 'чел.', 'чел.'])}</span>` : '<span class="pill warn">Не едете</span>'}</div>
+      <div class="lbl">Будете на отправлении в ${x.meet}?</div>
+      <div class="seg" role="group" aria-label="Присутствие на отправлении">
+        <button type="button" class="seg-b" data-act="ex-out" data-id="${esc(key)}" data-v="going" aria-pressed="${r.out === 'going'}" ${lockOut ? 'disabled' : ''}>Еду</button>
+        <button type="button" class="seg-b" data-act="ex-out" data-id="${esc(key)}" data-v="skip" aria-pressed="${r.out === 'skip'}" ${lockOut ? 'disabled' : ''}>Не еду</button>
+      </div>
+      ${r.out === 'going' ? `<div class="lbl">Обратно</div>
+      <div class="chips" role="group" aria-label="Обратный путь">${x.ret.map(t => `<button type="button" class="chip" data-act="ex-back" data-id="${esc(key)}" data-v="${t}" aria-pressed="${r.back === 'transfer' && r.backTime === t}" ${lockBack ? 'disabled' : ''}>Трансфер в ${t}</button>`).join('')}<button type="button" class="chip" data-act="ex-back" data-id="${esc(key)}" data-v="self" aria-pressed="${r.back === 'self'}" ${lockBack ? 'disabled' : ''}>Вернусь сам(а)</button></div>
+      <p class="muted" style="font-size:.85rem">${r.back === 'self' ? 'Трансфер вас не ждёт: возвращайтесь на борт самостоятельно до отхода судна.' : 'Если решите погулять по городу, переключитесь на «Вернусь сам(а)».'}</p>` : ''}
+      <div class="agebar"><div class="stp" role="group" aria-label="Количество человек"><button type="button" class="rb" data-act="ex-party" data-id="${esc(key)}" data-d="-1" aria-label="Меньше человек" ${lockOut || r.party <= 1 ? 'disabled' : ''}>${icon('minus')}</button><output class="stv" aria-live="polite">${r.party}</output><button type="button" class="rb" data-act="ex-party" data-id="${esc(key)}" data-d="1" aria-label="Больше человек" ${lockOut || r.party >= 8 ? 'disabled' : ''}>${icon('plus')}</button></div>
+        <button type="button" class="btn ghost sm" data-act="ex-cancel" data-id="${esc(key)}" data-confirm="1" ${lockOut ? 'disabled' : ''}>Отменить запись</button></div>
+      ${lockOut ? '<p class="muted" style="font-size:.85rem">Отметка на отправление закрыта: группа собирается. Возврат можно менять до рейса обратного трансфера.</p>' : ''}
+      ${Timers.badge(meetTs, now, { label: 'до сбора', zero: 'Сбор идёт' })}
+    </div>`;
+  }
+  return `<article class="card acard"><div><h3>${x.title}</h3><p class="muted" style="font-size:.9rem">${exDayLabel(x.day)} · ${x.port}</p></div>
+    <p>${x.desc}</p>
+    <div class="tags"><span class="pill">${icon('clock')}Сбор ${x.meet}</span><span class="pill">${x.dur}</span><span class="pill">${rub(x.price)} с человека</span></div>
+    <p class="muted" style="font-size:.9rem">Сбор: ${x.place}. Обратный трансфер: ${x.ret.join(', ')}.</p>
+    ${ctl}</article>`;
+}
+function exRow(r) {
+  const x = EXC(r.exId);
+  if (!x) return '';
+  return `<div class="row"><div><div class="rt">${x.title}</div><div class="rs">${x.port} · ${fmtDay(r.meetTs)}, сбор ${x.meet} · ${r.party} ${plural(r.party, ['человек', 'человека', 'человек'])} · ${exBackText(r)}</div></div>
+    <div class="lead-w">${r.out === 'going' ? '<span class="pill on">Едете</span>' : '<span class="pill warn">Не едете</span>'}${Timers.badge(r.meetTs, Date.now(), { label: 'до сбора', zero: 'Сбор идёт' })}</div></div>`;
+}
+function viewExcursions() {
+  const days = [...new Set(EXCURSIONS.map(x => x.day))].sort((a, b) => a - b);
+  if (ui.exDay !== 'all' && !days.includes(ui.exDay)) ui.exDay = 'all';
+  const list = EXCURSIONS.filter(x => ui.exDay === 'all' || x.day === ui.exDay).sort((a, b) => a.day - b.day || toMin(a.meet) - toMin(b.meet));
+  const my = activeExc();
+  const portOf = d => EXCURSIONS.find(x => x.day === d).port;
+  return `<div class="stack">
+  <div class="vh"><span class="eyebrow">Экскурсии и трансферы</span><h1 tabindex="-1">Берег ближайших дней</h1><p>Отметьте, будете ли вы на отправлении трансфера. Группа поедет в назначенное время и не будет ждать тех, кто не едет. Обратно можно вернуться трансфером или самостоятельно.</p></div>
+  <div class="chips scroll" role="group" aria-label="День"><button type="button" class="chip" data-act="ex-day" data-day="all" aria-pressed="${ui.exDay === 'all'}">Все дни</button>${days.map(d => `<button type="button" class="chip" data-act="ex-day" data-day="${d}" aria-pressed="${ui.exDay === d}">${exDayLabel(d)}, ${portOf(d)}</button>`).join('')}</div>
+  <div class="agebar"><span class="lb" id="lb-xp" style="text-transform:none;letter-spacing:0;font-size:.9rem;font-weight:700">Сколько человек записать</span>
+    <div class="stp" role="group" aria-labelledby="lb-xp"><button type="button" class="rb" data-act="ex-party-def" data-d="-1" aria-label="Меньше" ${ui.exParty <= 1 ? 'disabled' : ''}>${icon('minus')}</button><output class="stv" aria-live="polite">${ui.exParty}</output><button type="button" class="rb" data-act="ex-party-def" data-d="1" aria-label="Больше" ${ui.exParty >= 8 ? 'disabled' : ''}>${icon('plus')}</button></div></div>
+  <div class="xgrid">${list.map(excCard).join('')}</div>
+  <section class="card" aria-labelledby="h-mx"><div class="card-h"><h2 id="h-mx">Мои экскурсии</h2><span class="pill">${my.length}</span></div>
+    <div class="rows">${my.length ? my.map(exRow).join('') : '<p class="empty">Записей пока нет. Выберите экскурсию выше.</p>'}</div></section>
   </div>`;
 }
 
@@ -1006,7 +1119,7 @@ function viewFood() {
   const orders = state.orders.slice(0, 5), hasDone = state.orders.some(o => o.stage === 3);
   const cab = esc(CABIN.number);
   return `<div class="stack">
-  <div class="vh"><span class="eyebrow">Доставка в каюту ${cab}</span><h1 tabindex="-1">Еда и напитки</h1><p>Добавьте блюда в корзину, выберите время и оформите заказ.</p></div>
+  <div class="vh"><span class="eyebrow">Доставка в каюту ${cab}</span><h1 tabindex="-1">Еда и напитки</h1><p>Добавьте блюда в корзину, выберите время и оформите заказ. Заказ ко времени можно оформить заранее: кухня начнёт готовить так, чтобы привезти его вовремя.</p></div>
   <div class="food">
     <section class="card" aria-labelledby="h-menu"><h2 class="sr" id="h-menu">Меню</h2>
       <label class="fld" for="dl-rest"><span>Ресторан</span><select id="dl-rest" data-food="rest">${RESTAURANTS.map(r => `<option value="${r.id}" ${ui.foodRest === r.id ? 'selected' : ''}>${r.name} · ${r.cuisine}</option>`).join('')}</select></label>
@@ -1048,14 +1161,16 @@ const TABS = [
   { v: 'dashboard', ic: 'home', s: 'Главная', l: 'Главная' },
   { v: 'restaurants', ic: 'dining', s: 'Рестораны', l: 'Рестораны' },
   { v: 'events', ic: 'cal', s: 'События', l: 'Мероприятия' },
-  { v: 'cabin', ic: 'sliders', s: 'Каюта', l: 'Управление каютой' },
-  { v: 'food', ic: 'cloche', s: 'Еда', l: 'Доставка еды' },
+  { v: 'excursions', ic: 'compass', s: 'Берег', l: 'Экскурсии' },
+  { v: 'cabin', ic: 'sliders', s: 'Каюта', l: 'Каюта' },
+  { v: 'food', ic: 'cloche', s: 'Еда', l: 'Еда' },
   { v: 'cleaning', ic: 'broom', s: 'Уборка', l: 'Уборка' }
 ];
 function agenda() {
   const now = Date.now(), items = [];
-  activeBookings().forEach(b => items.push({ ts: b.startTs, ic: 'dining', t: `${REST(b.restId).name} · стол ${b.table}`, s: `${fmtDay(b.startTs)}, ${b.time}`, lb: 'до брони', zero: 'Идёт' }));
+  activeBookings().forEach(b => items.push({ ts: b.startTs, ic: 'dining', t: `${REST(b.restId).name} · стол ${b.table}`, s: `${fmtDay(b.startTs)}, ${b.time}${b.pre && b.pre.length ? ' · предзаказ' : ''}`, lb: 'до брони', zero: 'Идёт' }));
   activeSignups().forEach(s => items.push({ ts: s.startTs, ic: 'cal', t: ACT(s.actId).title, s: `${fmtDay(s.startTs)}, ${s.time}`, lb: 'до начала', zero: 'Идёт' }));
+  activeExc().filter(r => r.out === 'going' && EXC(r.exId)).forEach(r => items.push({ ts: r.meetTs, ic: 'compass', t: EXC(r.exId).title, s: `${fmtDay(r.meetTs)}, сбор ${EXC(r.exId).meet} · ${exBackText(r)}`, lb: 'до сбора', zero: 'Сбор идёт' }));
   { const nc = nextCleaning(); if (nc) items.push({ ts: nc.p.startTs, ic: 'broom', t: 'Уборка каюты', s: `${fmtDay(nc.p.startTs)}, ${nc.p.short}`, lb: 'до уборки', zero: 'Идёт' }); }
   state.orders.filter(o => o.stage < 3).forEach(o => items.push({ ts: o.deliverAt, ic: 'cloche', t: `Заказ: ${ORDER_STAGES[o.stage].toLowerCase()}`, s: o.asap ? 'Как можно скорее' : `К ${hhmm(new Date(o.deliverAt))}`, lb: 'доставка', zero: 'Скоро' }));
   Object.keys(state.timers).forEach(k => items.push({ ts: state.timers[k].endsAt, ic: 'clock', t: timerTitle(k), s: `В ${hhmm(new Date(state.timers[k].endsAt))}`, lb: 'таймер', zero: 'Сейчас' }));
@@ -1065,12 +1180,14 @@ function viewDashboard() {
   const d = new Date(), h = d.getHours();
   const hello = h < 5 ? 'Доброй ночи' : h < 12 ? 'Доброе утро' : h < 18 ? 'Добрый день' : 'Добрый вечер';
   const nb = activeBookings().length, ns = activeSignups().length, nt = Object.keys(state.timers).length, no = state.orders.filter(o => o.stage < 3).length;
+  const nx = activeExc().filter(r => r.out === 'going').length;
   const ncl = nextCleaning();
   const tile = (k, ic, label) => `<button type="button" class="stat" data-act="nav" data-view="cabin" aria-label="${label}, открыть управление каютой">${icon(ic)}<span class="stat-v" data-status="${k}"></span><span class="stat-l">${label}</span><span class="meter" data-meter="${k}"><i></i></span></button>`;
   const cards = [
-    { v: 'restaurants', ic: 'dining', t: 'Рестораны', s: nb ? `${nb} ${plural(nb, ['бронь', 'брони', 'броней'])}` : 'Столики на борту' },
+    { v: 'restaurants', ic: 'dining', t: 'Рестораны', s: nb ? `${nb} ${plural(nb, ['бронь', 'брони', 'броней'])}` : 'Столики и предзаказ' },
     { v: 'events', ic: 'cal', t: 'Мероприятия', s: ns ? `${ns} ${plural(ns, ['запись', 'записи', 'записей'])}` : 'Бассейн, спа, детям' },
-    { v: 'cabin', ic: 'sliders', t: 'Управление каютой', s: nt ? `${nt} ${plural(nt, ['таймер', 'таймера', 'таймеров'])}` : 'Свет, климат, техника' },
+    { v: 'excursions', ic: 'compass', t: 'Экскурсии', s: nx ? `${nx} ${plural(nx, ['экскурсия', 'экскурсии', 'экскурсий'])} в планах` : 'Порты и трансферы' },
+    { v: 'cabin', ic: 'sliders', t: 'Управление каютой', s: nt ? `${nt} ${plural(nt, ['таймер', 'таймера', 'таймеров'])}` : 'Свет, климат, телевизор' },
     { v: 'food', ic: 'cloche', t: 'Доставка еды', s: no ? `${no} ${plural(no, ['заказ', 'заказа', 'заказов'])} в работе` : 'Меню 24 часа' },
     { v: 'cleaning', ic: 'broom', t: 'Уборка каюты', s: ncl ? `${ncl.d === 0 ? 'Сегодня' : ncl.d === 1 ? 'Завтра' : fmtDay(ncl.p.startTs)}, ${ncl.p.short}` : 'Выберите время' }
   ];
@@ -1081,19 +1198,19 @@ function viewDashboard() {
     <div class="hero-l"><span class="eyebrow">Бортовое время</span><div class="clock" aria-hidden="true"><span data-clock="hm"></span><small data-clock="s"></small></div><span class="hero-date" data-clock="date"></span></div>
   </section>
   <section aria-labelledby="h-st"><h2 class="sr" id="h-st">Состояние каюты</h2>
-    <div class="stats">${tile('temp', 'thermo', 'Температура')}${tile('hum', 'drop', 'Влажность')}${tile('light', 'sun', 'Свет')}</div></section>
+    <div class="stats">${tile('temp', 'thermo', 'Температура')}${tile('light', 'sun', 'Свет')}</div></section>
   <section aria-labelledby="h-nv"><h2 class="sr" id="h-nv">Разделы</h2>
     <div class="navs">${cards.map(c => `<button type="button" class="nav-card" data-act="nav" data-view="${c.v}"><span class="nav-ic">${icon(c.ic)}</span><b>${c.t}</b><span class="s">${c.s}</span></button>`).join('')}</div></section>
   <section class="card" aria-labelledby="h-ag"><h2 id="h-ag">Ближайшее</h2>
-    <div class="rows">${ag.length ? ag.map(i => `<div class="row"><div class="lead-w">${icon(i.ic, 'lead')}<div><div class="rt">${i.t}</div><div class="rs">${i.s}</div></div></div>${Timers.badge(i.ts, i.now, { label: i.lb, zero: i.zero })}</div>`).join('') : '<p class="empty">Пока ничего не запланировано. Забронируйте столик, запишитесь на мероприятие или включите таймер в каюте.</p>'}</div></section>
+    <div class="rows">${ag.length ? ag.map(i => `<div class="row"><div class="lead-w">${icon(i.ic, 'lead')}<div><div class="rt">${i.t}</div><div class="rs">${i.s}</div></div></div>${Timers.badge(i.ts, i.now, { label: i.lb, zero: i.zero })}</div>`).join('') : '<p class="empty">Пока ничего не запланировано. Забронируйте столик, запишитесь на мероприятие или экскурсию.</p>'}</div></section>
   </div>`;
 }
 function viewCabin() {
   return `<div class="stack">
-  <div class="vh"><span class="eyebrow">Каюта ${esc(CABIN.number)}</span><h1 tabindex="-1">Управление каютой</h1><p>Свет, климат и техника. Изменения сразу видны на главной.</p></div>
-  <div class="cgrid">${lightCard()}${climateCard('temp')}${climateCard('hum')}${devicesCard()}</div></div>`;
+  <div class="vh"><span class="eyebrow">Каюта ${esc(CABIN.number)}</span><h1 tabindex="-1">Управление каютой</h1><p>Свет, температура и телевизор. Изменения сразу видны на главной.</p></div>
+  <div class="cgrid">${lightCard()}${tempCard()}${devicesCard()}</div></div>`;
 }
-const VIEWS = { dashboard: viewDashboard, restaurants: viewRestaurants, events: viewEvents, cabin: viewCabin, food: viewFood, cleaning: viewCleaning };
+const VIEWS = { dashboard: viewDashboard, restaurants: viewRestaurants, events: viewEvents, excursions: viewExcursions, cabin: viewCabin, food: viewFood, cleaning: viewCleaning };
 
 /* ==== Рендер и тик ==== */
 function paint() {
@@ -1140,17 +1257,18 @@ function tick() {
     const ga = getGlobalActs(), ka = ga.filter(activeAct); if (ka.length !== ga.length) saveGlobalActs(ka); }
   { const gc = getClean(), oldK = dkey(addDays(new Date(), -1)), kc = gc.filter(x => x.dayKey >= oldK); if (kc.length !== gc.length) saveClean(kc); }
   { const go = getGlobalOrders(), ko = go.filter(o => o.deliverAt + 3 * 3600000 > Date.now()); if (ko.length !== go.length) saveGlobalOrders(ko); }
+  { const gx = getGlobalExc(), kx = gx.filter(r => r.endTs + 3 * 3600000 > Date.now()); if (kx.length !== gx.length) saveGlobalExc(kx); }
   if (!state) {
-    // панель персонала: тикают таймеры, а список броней обновляется при изменениях
+    // панель персонала: тикают таймеры, а список обновляется при изменениях
     if (!$('#staff').hidden) {
-      if (staffSession.role === 'clean') {
-        const cs = JSON.stringify([getClean(), getCleanWin(), readUsers().length]);
+      if (staffSession.role === 'clean' || staffSession.role === 'tour') {
+        const cs = staffSession.role === 'clean' ? JSON.stringify([getClean(), getCleanWin(), readUsers().length]) : JSON.stringify(getGlobalExc());
         if (staffSig !== null && cs !== staffSig) renderStaff();
         staffSig = cs;
       }
       if (staffSession.role === 'rest' || staffSession.role === 'fun') {
         if (staffSession.role === 'rest' && staffUI.tab === 'orders') { const os = getGlobalOrders().map(o => o.id + stageOf(o, Date.now())).join(','); if (staffOrdSig !== os) { staffOrdSig = os; renderStaff(); } }
-        const sig = staffSession.role === 'rest' ? getGlobalBookings().map(b => b.id).join(',') : getGlobalActs().map(b => b.id).join(',');
+        const sig = staffSession.role === 'rest' ? getGlobalBookings().map(b => b.id + ':' + preCount(b.pre || [])).join(',') : getGlobalActs().map(b => b.id).join(',');
         if (staffSig !== null && sig !== staffSig) { staffSig = sig; renderStaff(); }
         staffSig = sig;
       }
@@ -1163,15 +1281,11 @@ function tick() {
   Object.keys(state.timers).forEach(k => {
     if (state.timers[k].endsAt <= now) { delete state.timers[k]; const h = Timers.handlers[k]; if (h) h(); changed = true; }
   });
-  DEVICES.forEach(d => {
-    const s = state.devices[d.id];
-    if (s.status === 'heating' && now >= s.heatDoneAt) { s.status = 'on'; changed = true; toast(d.id === 'kettle' ? `Чайник готов: ${s.target} °C` : `${d.name} готов(а)`, 'info'); }
-  });
   state.orders.forEach(o => {
     const st = stageOf(o, now);
     if (st > o.stage) { o.stage = st; changed = true; if (STAGE_TOAST[st]) toast(STAGE_TOAST[st]); }
   });
-  // Если персонал отметил гостя («Пришёл») — бронь пропадает и у гостя
+  // Если персонал отметил гостя («Гость ушёл») — бронь пропадает и у гостя
   const gids = new Set(getGlobalBookings().map(b => b.id));
   const before = state.bookings.length;
   state.bookings = state.bookings.filter(b => gids.has(b.id));
@@ -1185,6 +1299,11 @@ function tick() {
     saveGlobalActs(ga);
     state.signups = state.signups.filter(sg => gset.has(sg.gid));
     if (state.signups.length !== n0) changed = true; }
+  // Экскурсии: отметка «На посадке» от персонала и очистка устаревших записей
+  { const ge = getGlobalExc(), n0 = state.excurs.length;
+    state.excurs = state.excurs.filter(r => ge.some(g => g.gid === r.gid));
+    if (state.excurs.length !== n0) changed = true;
+    state.excurs.forEach(r => { const g = ge.find(x => x.gid === r.gid); if (g && !!g.boarded !== !!r.boarded) { r.boarded = !!g.boarded; changed = true; } }); }
   const tsig = state.view === 'restaurants' ? getTables(ui.book.restId).map(t => `${t.n}:${t.seats}:${t.open ? 1 : 0}`).join(',') + '#' + getGlobalBookings().length : '';
   // Вкладка «Активности»: перерисовка, когда другой гость занял/освободил место
   const asig = state.view === 'events' ? getGlobalActs().map(x => x.id).join(',') : '';
@@ -1196,8 +1315,9 @@ function tick() {
 }
 
 /* ==== ПАНЕЛИ ПЕРСОНАЛА ==== */
-const staffUI = { tab: 'bookings', clDay: 0 };
-const STAFF = { rest: { name: 'Ресторан' }, fun: { name: 'Развлечения' }, clean: { name: 'Клининг' }, reception: { name: 'Ресепшн' } };
+const staffUI = { tab: 'bookings', clDay: 0, exDay: 0 };
+const STAFF = { rest: { name: 'Ресторан' }, fun: { name: 'Развлечения' }, clean: { name: 'Клининг' }, tour: { name: 'Экскурсии' }, reception: { name: 'Ресепшн' } };
+const REST_TABS = ['bookings', 'prep', 'orders', 'tables'];
 function renderStaff() {
   const role = staffSession.role, cfg = STAFF[role];
   if (!cfg) return;
@@ -1205,10 +1325,10 @@ function renderStaff() {
   $('#staffTitle').textContent = title;
   $('#staffRoleTitle').textContent = title;
   $('#staffChip').textContent = `Сотрудник · ${cfg.name}`;
-  const tabs = role === 'rest' ? [['bookings', 'Брони'], ['orders', 'Заказы'], ['tables', 'Столы']] : role === 'fun' ? [['main', 'Записи']] : role === 'clean' ? [['main', 'График уборки']] : [['main', 'Пассажиры']];
-  if (role === 'rest' && !['bookings', 'orders', 'tables'].includes(staffUI.tab)) staffUI.tab = 'bookings';
+  const tabs = role === 'rest' ? [['bookings', 'Брони'], ['prep', 'Предзаказы'], ['orders', 'Заказы'], ['tables', 'Столы']] : role === 'fun' ? [['main', 'Записи']] : role === 'clean' ? [['main', 'График уборки']] : role === 'tour' ? [['main', 'Группы и трансферы']] : [['main', 'Пассажиры']];
+  if (role === 'rest' && !REST_TABS.includes(staffUI.tab)) staffUI.tab = 'bookings';
   $('#staffTabs').innerHTML = tabs.map(([k, l]) => `<button type="button" class="admin-tab ${role === 'rest' ? (staffUI.tab === k ? 'active' : '') : 'active'}" data-act="staff-tab" data-tab="${k}">${l}</button>`).join('');
-  $('#staffView').innerHTML = role === 'rest' ? (staffUI.tab === 'tables' ? viewTablesAdmin() : staffUI.tab === 'orders' ? viewOrdersAdmin() : viewRestaurantAdmin()) : role === 'fun' ? viewFunAdmin() : role === 'clean' ? viewCleanAdmin() : viewReceptionAdmin();
+  $('#staffView').innerHTML = role === 'rest' ? (staffUI.tab === 'tables' ? viewTablesAdmin() : staffUI.tab === 'orders' ? viewOrdersAdmin() : staffUI.tab === 'prep' ? viewPreAdmin() : viewRestaurantAdmin()) : role === 'fun' ? viewFunAdmin() : role === 'clean' ? viewCleanAdmin() : role === 'tour' ? viewTourAdmin() : viewReceptionAdmin();
   applyArmed();
   paint();
 }
@@ -1256,6 +1376,7 @@ function viewRestaurantAdmin() {
           <div>
             <div class="rt">Стол ${esc(b.table)} · ${esc(b.time)} · Гость: ${esc(b.guestName)} (${esc(b.cabin)})</div>
             <div class="rs">${fmtDay(b.startTs)} · ${esc(b.guests)} чел · ${esc(b.code)}</div>
+            ${b.pre && b.pre.length ? `<div class="rs">Предзаказ к ${esc(b.time)}: ${b.pre.map(i => esc(i.name) + ' × ' + esc(i.qty)).join(', ')} · ${rub(preTotal(b.pre))}</div>` : ''}
           </div>
           <div class="lead-w">
             ${Timers.badge(b.startTs, Date.now(), { zero: 'Ждём' })}
@@ -1265,7 +1386,28 @@ function viewRestaurantAdmin() {
     </div></section>
   </div>`;
 }
-// Записи только выбранной категории (названия — строго из ACTIVITIES)
+// Предзаказы: что и к какому времени готовить на кухне
+function viewPreAdmin() {
+  const list = getGlobalBookings().filter(b => b.restId === staffSession.restId && activeBk(b) && b.pre && b.pre.length).sort((a, b) => a.startTs - b.startTs);
+  const tot = {};
+  list.forEach(b => b.pre.forEach(i => { tot[i.name] = (tot[i.name] || 0) + i.qty; }));
+  const names = Object.keys(tot);
+  return `<div class="stack">
+    <p class="muted">Кухня начинает готовить за ${PREP_MS / 60000} минут до брони, чтобы блюда были готовы к приходу гостей. Предзаказов: ${list.length}</p>
+    ${names.length ? `<section class="card"><h2>Всего к приготовлению</h2><div class="cl-sum">${names.map(n => `<span class="pill">${esc(n)} × ${tot[n]}</span>`).join('')}</div></section>` : ''}
+    <section class="card"><div class="rows">
+      ${list.length ? list.map(b => `
+        <div class="row">
+          <div>
+            <div class="rt">К ${esc(b.time)} · стол ${esc(b.table)} · Гость: ${esc(b.guestName)} (${esc(b.cabin)})</div>
+            <div class="rs">${b.pre.map(i => esc(i.name) + ' × ' + esc(i.qty)).join(', ')}</div>
+            <div class="rs">Готовить с ${hhmm(new Date(b.startTs - PREP_MS))} · ${rub(preTotal(b.pre))} · ${esc(b.code)}</div>
+          </div>
+          ${Timers.badge(b.startTs - PREP_MS, Date.now(), { label: 'начать готовить', zero: 'Готовить сейчас' })}
+        </div>`).join('') : '<p class="empty">Предзаказов к броням пока нет.</p>'}
+    </div></section>
+  </div>`;
+}
 // Заказы еды этого ресторана: номер, что заказали, куда доставить
 function viewOrdersAdmin() {
   const now = Date.now();
@@ -1305,6 +1447,31 @@ function viewFunAdmin() {
     </div></section>
   </div>`;
 }
+// Экскурсии: сколько человек едет, кто не едет, кто вернётся трансфером, а кто сам
+function viewTourAdmin() {
+  const d = staffUI.exDay || 0, dayKey = dkey(addDays(new Date(), d));
+  const list = EXCURSIONS.filter(x => x.day === d).sort((a, b) => toMin(a.meet) - toMin(b.meet));
+  const sum = a => a.reduce((s, r) => s + r.party, 0);
+  const all = getGlobalExc();
+  const cards = list.map(x => {
+    const recs = all.filter(r => r.exId === x.id && r.dayKey === dayKey).sort((a, b) => String(a.cabin).localeCompare(String(b.cabin), 'ru', { numeric: true }));
+    const go = recs.filter(r => r.out === 'going'), sk = recs.filter(r => r.out !== 'going');
+    const backs = x.ret.map(t => `<span class="pill">Трансфер ${t}: ${sum(go.filter(r => r.back === 'transfer' && r.backTime === t))}</span>`).join('');
+    return `<section class="card">
+      <div class="card-h"><div class="t"><h2>${x.title}</h2></div>${Timers.badge(exTs(x), Date.now(), { label: 'до отправления', zero: 'Отправление' })}</div>
+      <p class="muted">${x.port} · сбор в ${x.meet}, ${x.place}</p>
+      <div class="cl-sum"><span class="pill on">Едут: ${sum(go)}</span><span class="pill warn">Не едут: ${sum(sk)}</span><span class="pill">На посадке: ${sum(go.filter(r => r.boarded))}</span></div>
+      <div class="cl-sum">${backs}<span class="pill heat">Сами обратно: ${sum(go.filter(r => r.back === 'self'))}</span></div>
+      <div class="rows">${recs.length ? recs.map(r => `<div class="row"><div><div class="rt">Каюта ${esc(r.cabin)} · ${esc(r.guestName)} · ${esc(r.party)} чел</div><div class="rs">${r.out === 'going' ? 'Едет, ' + esc(exBackText(r)) : 'Не едет'}</div></div>
+        <div class="lead-w">${r.out === 'going' ? `<button type="button" class="btn sm ${r.boarded ? '' : 'ghost'}" data-act="ex-board" data-id="${esc(r.gid)}">${r.boarded ? 'На посадке ✓' : 'Отметить посадку'}</button>` : '<span class="pill warn">Не ждём</span>'}</div></div>`).join('') : '<p class="empty">Пока никто не отметился.</p>'}</div>
+    </section>`;
+  }).join('');
+  return `<div class="stack">
+    <p class="muted">Отправляйте группу в назначенное время: ждать нужно только тех, кто отметил «Еду». Рейсы обратного трансфера считайте по тем, кто выбрал трансфер.</p>
+    <div class="chips scroll" role="group" aria-label="День">${Array.from({ length: 7 }, (_, i) => `<button type="button" class="chip" data-act="ex-sday" data-day="${i}" aria-pressed="${d === i}">${exDayLabel(i)}</button>`).join('')}</div>
+    ${cards || '<section class="card"><p class="empty">В этот день экскурсий нет.</p></section>'}
+  </div>`;
+}
 function viewReceptionAdmin() {
   const list = Object.entries(getManifest()).map(([email, cabin]) => ({ email, cabin }));
   return `<div class="stack">
@@ -1332,6 +1499,7 @@ function viewReceptionAdmin() {
 }
 
 /* ==== ACTIONS ==== */
+const exRec = el => state.excurs.find(r => r.id === el.dataset.id);
 const ACTIONS = {
   nav(el) { state.view = el.dataset.view; save(); render(); window.scrollTo(0, 0); const h = $('#view h1'); if (h) h.focus({ preventScroll: true }); return false; },
   logout() { logout(); return false; },
@@ -1339,10 +1507,37 @@ const ACTIONS = {
   'role-mode'(el) { authUI.role = el.dataset.role; authUI.mode = 'login'; renderAuth(); return false; },
   'auth-mode'(el) { authUI.mode = el.dataset.mode; renderAuth(); const f = $('#au-email'); if (f) f.focus({ preventScroll: true }); return false; },
   'demo-login'() { demoLogin(); return false; },
-  'rest-select'(el) { ui.book.restId = el.dataset.id; ui.book.time = null; ui.book.table = null; },
+  'rest-select'(el) {
+    ui.book.restId = el.dataset.id; ui.book.time = null; ui.book.table = null;
+    // блюда другого ресторана из предзаказа убираем
+    Object.keys(ui.book.pre).forEach(id => { if (!availableAt(ui.book.restId, id)) delete ui.book.pre[id]; });
+    ui.preCat = null;
+  },
   'bk-time'(el) { ui.book.time = el.dataset.time; ui.book.table = null; },
   'bk-guests'(el) { const b = ui.book; b.guests = clamp(b.guests + Number(el.dataset.d), 1, 8); const tt = getTables(b.restId).find(x => x.n === b.table); if (b.table && (!tt || tt.seats < b.guests)) b.table = null; },
   'table-pick'(el) { ui.book.table = Number(el.dataset.id); },
+  'pre-toggle'() { ui.preOpen = !ui.preOpen; },
+  'pre-cat'(el) { ui.preCat = el.dataset.cat; },
+  'pre-add'(el) { const p = preTarget(el.dataset.t), id = el.dataset.id; p[id] = (p[id] || 0) + 1; },
+  'pre-sub'(el) { const p = preTarget(el.dataset.t), id = el.dataset.id; if (!p[id]) return; p[id]--; if (p[id] <= 0) delete p[id]; },
+  'pre-edit'(el) {
+    const b = state.bookings.find(x => x.id === el.dataset.id);
+    if (!b) return false;
+    if (preLocked(b)) { toast('Кухня уже начала готовить, изменить предзаказ нельзя', 'warn'); return false; }
+    ui.preEdit = { id: b.id, pre: Object.fromEntries((b.pre || []).map(i => [i.id, i.qty])) };
+    ui.preCat = null;
+  },
+  'pre-edit-cancel'() { ui.preEdit = null; },
+  'pre-save'() {
+    const e = ui.preEdit, b = e && state.bookings.find(x => x.id === e.id);
+    if (!b) { ui.preEdit = null; return; }
+    if (preLocked(b)) { toast('Кухня уже начала готовить, изменить предзаказ нельзя', 'warn'); ui.preEdit = null; return; }
+    b.pre = preItems(b.restId, e.pre);
+    const g = getGlobalBookings(), gi = g.find(x => x.id === b.id);
+    if (gi) { gi.pre = b.pre; saveGlobalBookings(g); }
+    ui.preEdit = null;
+    toast(b.pre.length ? `Предзаказ сохранён: будет готов к ${b.time}` : 'Предзаказ убран', 'info');
+  },
   'bk-confirm'() {
     const b = ui.book, r = REST(b.restId);
     if (!b.time || !b.table) { toast('Выберите время и столик', 'warn'); return false; }
@@ -1353,18 +1548,21 @@ const ACTIONS = {
     if (!tt || !tt.open) { toast('Ресторан закрыл этот стол для брони. Выберите другой', 'warn'); b.table = null; return; }
     if (tt.seats < b.guests) { toast('За этим столом мало мест для вашей компании', 'warn'); b.table = null; return; }
     if (tableTaken(r.id, startTs, b.table)) { toast('Этот столик только что заняли. Выберите другой', 'warn'); b.table = null; return; }
+    const pre = preItems(r.id, b.pre);
+    if (pre.length && startTs - Date.now() < PREP_MS) { toast(`Для предзаказа нужно минимум ${PREP_MS / 60000} минут до брони. Выберите время позже или уберите предзаказ`, 'warn'); return false; }
     // id уникален между гостями: порядковый номер + хэш ключа пользователя
     const id = nextId('B') + '-' + (hash(userKey) % 100000).toString(36);
-    const bk = { id, restId: r.id, date: b.date, time: b.time, guests: b.guests, table: b.table, startTs, code: codeFor('RB', id), guestName: CABIN.guest, cabin: CABIN.number };
+    const bk = { id, restId: r.id, date: b.date, time: b.time, guests: b.guests, table: b.table, startTs, code: codeFor('RB', id), guestName: CABIN.guest, cabin: CABIN.number, pre };
     state.bookings.push(bk);
-    state.lastConfirm = id; b.table = null; b.time = null;
+    state.lastConfirm = id; b.table = null; b.time = null; b.pre = {}; ui.preOpen = false;
     const glob = getGlobalBookings(); glob.push(bk); saveGlobalBookings(glob);
-    toast('Бронь подтверждена');
+    toast(pre.length ? 'Бронь с предзаказом подтверждена' : 'Бронь подтверждена');
   },
   'bk-cancel'(el) {
     const id = el.dataset.id;
     state.bookings = state.bookings.filter(x => x.id !== id);
     if (state.lastConfirm === id) state.lastConfirm = null;
+    if (ui.preEdit && ui.preEdit.id === id) ui.preEdit = null;
     saveGlobalBookings(getGlobalBookings().filter(x => x.id !== id));
     toast('Бронь отменена', 'info');
   },
@@ -1388,10 +1586,49 @@ const ACTIONS = {
     if (mine) saveGlobalActs(getGlobalActs().filter(x => x.id !== mine.gid));
     state.signups = state.signups.filter(s => s.id !== el.dataset.id); toast('Запись отменена', 'info');
   },
+  /* Экскурсии (гость) */
+  'ex-day'(el) { ui.exDay = el.dataset.day === 'all' ? 'all' : Number(el.dataset.day); },
+  'ex-party-def'(el) { ui.exParty = clamp(ui.exParty + Number(el.dataset.d), 1, 8); },
+  'ex-signup'(el) {
+    const x = EXC(el.dataset.id), dayKey = exDayKey(x), meetTs = exTs(x), endTs = exEnd(x), now = Date.now(), key = x.id + '|' + dayKey;
+    if (meetTs - EXC_CUT <= now) { toast('Запись на эту экскурсию закрыта', 'warn'); return false; }
+    if (state.excurs.some(r => r.id === key)) return false;
+    if (state.excurs.some(r => r.out === 'going' && r.endTs > now && r.meetTs < endTs && meetTs < r.endTs)) { toast('Экскурсия пересекается по времени с другой вашей записью', 'warn'); return false; }
+    const rec = { id: key, gid: key + '|' + (hash(userKey) % 100000).toString(36), exId: x.id, dayKey, party: ui.exParty, out: 'going', back: 'transfer', backTime: x.ret[0], meetTs, endTs, boarded: false, cabin: CABIN.number, guestName: CABIN.guest };
+    state.excurs.push(rec); exSync(rec);
+    toast(`Вы записаны: ${x.title}. Сбор в ${x.meet}`);
+  },
+  'ex-out'(el) {
+    const r = exRec(el); if (!r) return false;
+    if (r.meetTs - EXC_CUT <= Date.now()) { toast('Отметку уже нельзя изменить: группа собирается', 'warn'); return false; }
+    r.out = el.dataset.v; exSync(r);
+    toast(r.out === 'going' ? 'Отмечено: вы едете на трансфере' : 'Отмечено: вы не едете', 'info');
+  },
+  'ex-back'(el) {
+    const r = exRec(el); if (!r) return false;
+    const x = EXC(r.exId);
+    if (exBackLock(x, r)) { toast('Выбор обратного пути уже закрыт', 'warn'); return false; }
+    const v = el.dataset.v;
+    if (v === 'self') { r.back = 'self'; r.backTime = null; } else { r.back = 'transfer'; r.backTime = v; }
+    exSync(r);
+    toast(v === 'self' ? 'Обратно вы вернётесь сами' : `Обратный трансфер в ${v}`, 'info');
+  },
+  'ex-party'(el) {
+    const r = exRec(el); if (!r) return false;
+    if (r.meetTs - EXC_CUT <= Date.now()) { toast('Изменить число людей уже нельзя', 'warn'); return false; }
+    r.party = clamp(r.party + Number(el.dataset.d), 1, 8); exSync(r);
+  },
+  'ex-cancel'(el) {
+    const r = exRec(el); if (!r) return false;
+    if (r.meetTs - EXC_CUT <= Date.now()) { toast('Отменить запись уже нельзя', 'warn'); return false; }
+    saveGlobalExc(getGlobalExc().filter(g => g.gid !== r.gid));
+    state.excurs = state.excurs.filter(e => e.gid !== r.gid);
+    toast('Запись на экскурсию отменена', 'info');
+  },
   'light-toggle'() { const l = state.climate.light; l.on = !l.on; if (l.on && l.level === 0) setClimate('light', 50); toast(l.on ? 'Свет включён' : 'Свет выключен', 'info'); },
   scene(el) { const l = state.climate.light, k = el.dataset.scene; l.level = SCENES[k].level; l.scene = k; l.on = true; toast(`Сценарий «${SCENES[k].label}»`, 'info'); },
   step(el) { const k = el.dataset.key, c = state.climate; setClimate(k, (k === 'light' ? c.light.level : c[k]) + Number(el.dataset.d) * STEP[k]); },
-  'base-set'(el) { const k = el.dataset.key; state.climate.base[k] = state.climate[k]; toast(`Базовое значение: ${state.climate[k]}${k === 'temp' ? ' °C' : '%'}`, 'info'); },
+  'base-set'(el) { const k = el.dataset.key; state.climate.base[k] = state.climate[k]; toast(`Базовое значение: ${state.climate[k]} °C`, 'info'); },
   'pick-mode'(el) { pickState(el.dataset.key).mode = el.dataset.mode; },
   'pick-chip'(el) { pickState(el.dataset.key).minutes = Number(el.dataset.min); },
   'timer-start'(el) {
@@ -1403,7 +1640,6 @@ const ACTIONS = {
     toast(`Таймер установлен: ${timerTitle(key).toLowerCase()} в ${hhmm(new Date(r.endsAt))}`);
   },
   'timer-cancel'(el) { Timers.cancel(el.dataset.key); toast('Таймер отменён', 'info'); },
-  'dev-temp'(el) { state.devices.kettle.target = Number(el.dataset.v); },
   'dev-auto'(el) { state.devices[el.dataset.id].autoOff = Number(el.dataset.v); },
   'dev-on'(el) { deviceOn(el.dataset.id); },
   'dev-off'(el) { deviceOff(el.dataset.id); },
@@ -1427,7 +1663,7 @@ const ACTIONS = {
     state.orders.unshift(ord);
     const go = getGlobalOrders(); go.push({ id: gid, code: ord.code, restId: ord.restId, items, total: ord.total, cabin: CABIN.number, guestName: CABIN.guest, createdAt: now, deliverAt, t0 }); saveGlobalOrders(go);
     state.cart = {}; ui.deliver = 'asap';
-    toast('Заказ принят');
+    toast(asap ? 'Заказ принят' : `Заказ принят: доставим к ${hhmm(new Date(deliverAt))}`);
   },
   'fun-left'(el) {
     saveGlobalActs(getGlobalActs().filter(x => x.id !== el.dataset.id));
@@ -1442,6 +1678,12 @@ const ACTIONS = {
     return false;
   },
   'staff-tab'(el) { staffUI.tab = el.dataset.tab; renderStaff(); return false; },
+  'ex-sday'(el) { staffUI.exDay = Number(el.dataset.day); renderStaff(); return false; },
+  'ex-board'(el) {
+    const g = getGlobalExc(), r = g.find(x => x.gid === el.dataset.id);
+    if (r) { r.boarded = !r.boarded; saveGlobalExc(g); toast(r.boarded ? `Каюта ${r.cabin}: на посадке` : `Каюта ${r.cabin}: отметка снята`, 'info'); }
+    renderStaff(); return false;
+  },
   'tbl-toggle'(el) {
     const rid = staffSession.restId, a = getTables(rid), t = a.find(x => x.n === Number(el.dataset.id));
     if (t) { t.open = !t.open; saveTables(rid, a); toast(t.open ? `Стол ${t.n} открыт для брони` : `Стол ${t.n} закрыт для брони`, 'info'); }
@@ -1579,7 +1821,7 @@ function enterStaff(role, restId, cat) {
   staffSession.role = role;
   staffSession.restId = restId || null;
   staffSession.restName = restId ? REST(restId).name : (cat ? CATS.find(c => c.id === cat).label : null);
-  staffSig = null; staffUI.tab = 'bookings';
+  staffSig = null; staffUI.tab = 'bookings'; staffUI.exDay = 0;
   showStaff(true); renderStaff();
   window.scrollTo(0, 0);
 }
@@ -1635,6 +1877,7 @@ function renderAuth() {
         <button type="button" class="seg-b" data-act="role-mode" data-role="guest" aria-pressed="${isGuest}">Гость</button>
         <button type="button" class="seg-b" data-act="role-mode" data-role="rest" aria-pressed="${isRest}">Ресторан</button>
         <button type="button" class="seg-b" data-act="role-mode" data-role="fun" aria-pressed="${isFun}">Развлечения</button>
+        <button type="button" class="seg-b" data-act="role-mode" data-role="tour" aria-pressed="${authUI.role === 'tour'}">Экскурсии</button>
         <button type="button" class="seg-b" data-act="role-mode" data-role="clean" aria-pressed="${authUI.role === 'clean'}">Клининг</button>
         <button type="button" class="seg-b" data-act="role-mode" data-role="reception" aria-pressed="${authUI.role === 'reception'}">Ресепшн</button>
       </div>
@@ -1688,6 +1931,7 @@ function submitStaffAuth() {
   if (authUI.role === 'rest') enterStaff('rest', $('#st-rest').value);
   else if (authUI.role === 'fun') enterStaff('fun', null, $('#st-cat').value);
   else if (authUI.role === 'clean') enterStaff('clean');
+  else if (authUI.role === 'tour') enterStaff('tour');
   else enterStaff('reception');
 }
 function submitReception() {
